@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Right-click modulation flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sk-plum.md-light{--bg:#D8E4EC;--panel:#F5F9FB;--raised:#E7EEF3;--line:#C2CFD9;--text:#221A2D;--muted:#4D5A6A;--b1:#554971;--b2:#63768D;--b3:#36213E;--b4:#2E6E79;--value:#36213E;--track:#D0DCE4;--knob:#FFFFFF;--ptr:#36213E;--mod:#2B7D88;--on-mod:#FFFFFF;--pill-bg:#36213E;--pill-fg:#FFFFFF;--accent:#554971;--hot:#C2453B;--midi:#3D5FA8;--wave:#8497AB;--wave-hi:#554971;--graph:#EBF3F7;--glow:#CFF6FC;--d1:#1F6E79;--d2:#3D7F9C;--d3:#63768D;--d4:#554971}
+.sk-plum.md-dark{--bg:#1A1221;--panel:#2A1C33;--raised:#36213E;--line:#4C3E62;--text:#F1FBFF;--muted:#B5C0D3;--b1:#554971;--b2:#63768D;--b3:#6A4A7E;--b4:#2F5F6E;--value:#B8F3FF;--track:#4A3B5C;--knob:#3A2A47;--ptr:#B8F3FF;--mod:#8AC6D0;--on-mod:#1A1221;--pill-bg:#B8F3FF;--pill-fg:#231A2E;--accent:#8AC6D0;--hot:#FF7466;--midi:#8FB2FF;--wave:#63768D;--wave-hi:#B8F3FF;--graph:#211629;--glow:#3E3357;--d1:#B8F3FF;--d2:#8AC6D0;--d3:#9FB3CC;--d4:#A99BD0}
+.sk-tide.md-light{--bg:#DDEEF0;--panel:#F4FAFB;--raised:#E4F1F3;--line:#BFD6DA;--text:#10262C;--muted:#3F5A61;--b1:#1F4252;--b2:#35575F;--b3:#2E6E79;--b4:#4A5466;--value:#1F4252;--track:#CFE2E5;--knob:#FFFFFF;--ptr:#1F4252;--mod:#6A4FA3;--on-mod:#FFFFFF;--pill-bg:#1F4252;--pill-fg:#FFFFFF;--accent:#2E6E79;--hot:#C2453B;--midi:#3D5FA8;--wave:#86A9B0;--wave-hi:#1F4252;--graph:#EAF5F7;--glow:#C9F1F7;--d1:#1F4252;--d2:#2E6E79;--d3:#4A7F8A;--d4:#6A4FA3}
+.sk-tide.md-dark{--bg:#0F1C22;--panel:#172A32;--raised:#1E3640;--line:#35575F;--text:#E8FAFF;--muted:#A7C2CB;--b1:#3C334E;--b2:#4A5466;--b3:#35575F;--b4:#1F4252;--value:#B8F3FF;--track:#2E4A54;--knob:#24414B;--ptr:#B8F3FF;--mod:#C3B2F0;--on-mod:#172A32;--pill-bg:#8AC6D0;--pill-fg:#0F1C22;--accent:#8AC6D0;--hot:#FF7A6B;--midi:#9DB8FF;--wave:#4A6670;--wave-hi:#8AC6D0;--graph:#132329;--glow:#24434E;--d1:#B8F3FF;--d2:#8AC6D0;--d3:#A7C2CB;--d4:#C3B2F0}
+.sk-slate.md-light{--bg:#DFE3EA;--panel:#F6F7FA;--raised:#E9ECF1;--line:#C7CDD8;--text:#1C2230;--muted:#4C5566;--b1:#63768D;--b2:#4A5466;--b3:#554971;--b4:#36213E;--value:#2E3A4F;--track:#D3D8E1;--knob:#FFFFFF;--ptr:#2E3A4F;--mod:#2B7D88;--on-mod:#FFFFFF;--pill-bg:#2E3A4F;--pill-fg:#FFFFFF;--accent:#63768D;--hot:#C2453B;--midi:#3D5FA8;--wave:#8D99AB;--wave-hi:#4A5466;--graph:#EEF1F5;--glow:#D7F3F8;--d1:#2B7D88;--d2:#63768D;--d3:#554971;--d4:#36213E}
+.sk-slate.md-dark{--bg:#14181F;--panel:#1E2430;--raised:#28303D;--line:#3D4757;--text:#EEF3F8;--muted:#B0BACA;--b1:#4A5466;--b2:#63768D;--b3:#554971;--b4:#2F5F6E;--value:#B8F3FF;--track:#343D4C;--knob:#2B3443;--ptr:#B8F3FF;--mod:#8AC6D0;--on-mod:#14181F;--pill-bg:#DDE6F0;--pill-fg:#1E2430;--accent:#8AC6D0;--hot:#FF7466;--midi:#8FB2FF;--wave:#56637A;--wave-hi:#B8F3FF;--graph:#191E27;--glow:#2C3A4C;--d1:#B8F3FF;--d2:#8AC6D0;--d3:#A9B6CC;--d4:#B9A7E6}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 1280px; height: 500px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: var(--bg); color: var(--text); font-family: Barlow, system-ui, sans-serif">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<h1 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 26px; font-style: italic; font-weight: 700; letter-spacing: 0.08em">RIGHT-CLICK MODULATION</h1>
+<span style="font-size: 13px; color: var(--muted)">Right-click any knob to see what moves it, assign a new source, then set its depth on the dial.</span>
+</div>
+<div style="flex: 1; display: flex; gap: 20px; min-height: 0">
+
+<div style="width: 430px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 14px; font-weight: 700; background: var(--pill-bg); color: var(--pill-fg)">1</span><span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0.06em">RIGHT-CLICK A KNOB</span></div>
+<div style="flex: 1; display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 92px; flex-shrink: 0; padding-top: 6px"><dc-import name="Knob" k="{{ knobBefore }}" hint-size="88px,110px"></dc-import></div>
+<div role="menu" aria-label="Cutoff modulation menu" style="flex: 1; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.35)">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 2px"><span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.06em">CUTOFF</span><span style="padding: 0 6px; border-radius: 3px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-weight: 700; background: var(--pill-bg); color: var(--pill-fg)">1.18 kHz</span></div>
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted)">MODULATED BY</span>
+<sc-for list="{{current}}" as="m" hint-placeholder-count="2">
+<div style="height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 4px; border-radius: 4px; background: var(--bg); font-size: 12px">
+<span style="width: 7px; height: 7px; border-radius: 4px; background: var(--mod)"></span>
+<span style="width: 48px; font-weight: 700; color: var(--mod)">{{m.s}}</span>
+<div role="slider" tabindex="0" aria-label="{{m.aria}}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="{{m.now}}" style="position: relative; flex: 1; height: 14px">
+<div style="position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--track)"></div>
+<div style="position: absolute; top: 5px; height: 4px; border-radius: 2px; left: {{m.fillL}}; width: {{m.fillW}}; background: var(--mod)"></div>
+<div style="position: absolute; left: 50%; top: 1px; width: 1px; height: 12px; background: var(--muted)"></div>
+</div>
+<span style="width: 34px; text-align: right; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-weight: 700">{{m.amt}}</span>
+<button type="button" aria-label="{{m.remove}}" style="width: 14px; height: 14px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--muted)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+<div style="height: 1px; background: var(--line); margin: 2px 0"></div>
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted)">ADD MODULATION</span>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="12"><button type="button" role="menuitem" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 20px; padding: 0 6px; border-radius: 3px; border: 1px solid var(--mod); font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<div style="height: 1px; background: var(--line); margin: 2px 0"></div>
+<button type="button" role="menuitem" style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; text-align: left"><span style="width: 8px; height: 8px; border-radius: 4px; background: var(--midi)"></span>MIDI learn</button>
+<button type="button" role="menuitemcheckbox" aria-checked="true" style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; text-align: left"><svg width="10" height="11" viewBox="0 0 10 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="5" width="8" height="5.5" rx="1" fill="currentColor"></rect><path d="M2.8 5V3.4a2.2 2.2 0 0 1 4.4 0V5"></path></svg>Lock from Randomize<span style="margin-left: auto; color: var(--muted)">On</span></button>
+<button type="button" role="menuitem" style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; text-align: left"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect></svg>Random depth<span style="margin-left: auto; color: var(--muted)">50%</span></button>
+<button type="button" role="menuitem" style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; text-align: left"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"></path></svg>Reset to default<span style="margin-left: auto; color: var(--muted)">Double-click</span></button>
+</div>
+</div>
+</div>
+
+<div style="width: 400px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 14px; font-weight: 700; background: var(--pill-bg); color: var(--pill-fg)">2</span><span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0.06em">SET THE DEPTH</span></div>
+<div role="dialog" aria-label="Modulation depth" style="flex: 1; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; background: var(--raised); border: 2px solid var(--mod); border-radius: 10px">
+<div style="align-self: stretch; display: flex; align-items: center; gap: 8px">
+<span style="width: 9px; height: 9px; border-radius: 5px; background: var(--mod)"></span>
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.05em"><span style="color: var(--mod)">{{srcUpper}}</span> → CUTOFF</span>
+<span style="margin-left: auto; padding: 1px 7px; border-radius: 3px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 18px; font-weight: 700; background: var(--mod); color: var(--on-mod)">{{depthText}}</span>
+</div>
+<dc-import name="Knob" k="{{ dial }}" hint-size="150px,175px"></dc-import>
+<div role="group" aria-label="Direction" style="display: flex; gap: 2px; padding: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px">
+<sc-for list="{{dirSeg}}" as="d" hint-placeholder-count="3"><button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="height: 24px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 3px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; background: {{d.bg}}; color: {{d.fg}}"><svg width="14" height="11" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.d}}"></path></svg>{{d.label}}</button></sc-for>
+</div>
+<span style="font-size: 11.5px; color: var(--muted); text-align: center">Drag the green ring or scroll. Shift for fine steps.</span>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 14px; font-weight: 700; background: var(--pill-bg); color: var(--pill-fg)">3</span><span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0.06em">RESULT</span></div>
+<div style="display: flex; justify-content: center; padding-top: 4px"><dc-import name="Knob" k="{{ knobAfter }}" hint-size="88px,110px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{after}}" as="m" hint-placeholder-count="3">
+<div style="height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 6px; border-radius: 4px; border: 1px solid {{m.border}}; background: var(--raised); font-size: 12px">
+<span style="width: 50px; font-weight: 700; color: var(--mod)">{{m.s}}</span>
+<span style="flex: 1">Cutoff</span>
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-weight: 700">{{m.amt}}</span>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 12px; line-height: 1.4; color: var(--muted)">The ring shows the range of the source you last touched. The badge counts every source. The new routing also appears in the mod matrix.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"skin":{"editor":"enum","options":["plum","tide","slate"],"default":"plum"},"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { src: 'LFO 2', dir: 'up' };
+  }
+  renderVals() {
+    const st = this.state, skin = this.props.skin || 'plum', mode = this.props.mode || 'light';
+    const depth = 0.4, sign = st.dir === 'up' ? '+' : st.dir === 'down' ? '−' : '±';
+    const bar = (a, dir) => { const p = a * 50; return { fillL: (dir === 'up' ? 50 : 50 - p) + '%', fillW: (dir === 'both' ? 2 * p : p) + '%' }; };
+    const cur = [['LFO 1', 0.35, 'up'], ['Drift 3', 0.1, 'both']].map(([s, a, d]) => Object.assign({ s, amt: (d === 'up' ? '+' : '±') + Math.round(a * 100) + '%', now: Math.round(a * 100), aria: s + ' to Cutoff amount', remove: 'Remove ' + s }, bar(a, d)));
+    const chipNames = ['LFO 1', 'LFO 2', 'LFO 3', 'D1', 'D2', 'D3', 'D4', 'Journey', 'Follower', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'MIDI CC', 'Velocity'];
+    const longName = (c) => /^D\d$/.test(c) ? 'Drift ' + c.slice(1) : /^M\d$/.test(c) ? 'Macro ' + c.slice(1) : c;
+    return {
+      themeClass: 'sk-' + skin + ' md-' + mode,
+      knobBefore: { label: 'Cutoff', v: 0.62, display: '1.18 kHz', size: 'l', mod: 0.35, dir: 'up', badge: 2, lock: true },
+      current: cur,
+      chips: chipNames.map((c) => { const on = longName(c) === st.src; return { label: c, pressed: on ? 'true' : 'false', bg: on ? 'var(--mod)' : 'transparent', fg: on ? 'var(--on-mod)' : 'var(--text)', pick: () => this.setState({ src: longName(c) }) }; }),
+      srcUpper: st.src.toUpperCase(),
+      depthText: sign + Math.round(depth * 100) + '%',
+      dial: { label: 'Cutoff', v: 0.62, display: '1.18 kHz', size: 'xl', mod: depth, dir: st.dir },
+      dirSeg: [['up', 'POSITIVE', 'M4 10h15M14 5l5 5-5 5'], ['down', 'NEGATIVE', 'M20 10H5M10 5l-5 5 5 5'], ['both', 'BOTH', 'M3 10h18M7 6l-4 4 4 4M17 6l4 4-4 4']].map(([v, l, d]) => ({ label: l, d, pressed: st.dir === v ? 'true' : 'false', bg: st.dir === v ? 'var(--mod)' : 'transparent', fg: st.dir === v ? 'var(--on-mod)' : 'var(--muted)', pick: () => this.setState({ dir: v }) })),
+      knobAfter: { label: 'Cutoff', v: 0.62, display: '1.18 kHz', size: 'l', mod: depth, dir: st.dir, badge: 3, lock: true, handle: true },
+      after: [['LFO 1', '+35%', false], [st.src, sign + '40%', true], ['Drift 3', '±10%', false]].map(([s, amt, isNew]) => ({ s, amt: isNew ? amt + '  NEW' : amt, border: isNew ? 'var(--mod)' : 'var(--line)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

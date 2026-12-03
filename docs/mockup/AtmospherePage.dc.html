@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atmosphere page: shimmer, texture, ducking and width</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1230px; height: 300px; display: flex; gap: 10px; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+
+<section aria-label="Shimmer" style="width: 330px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b1, #554971); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">SHIMMER</h3>
+<span style="font-size: 11.5px; opacity: 0.9">pitch in the feedback</span>
+<button type="button" aria-label="Shimmer on" aria-pressed="{{shOn.pressed}}" onClick="{{shOn.toggle}}" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: {{shOn.bg}}; color: {{shOn.fg}}; font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>{{shOn.label}}</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 8px 10px 10px; opacity: {{shOn.dim}}">
+<div style="position: relative; height: 46px; flex-shrink: 0; background: var(--graph, #EBF3F7); border: 1px solid var(--line, #C2CFD9); border-radius: 6px; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 300 46" preserveAspectRatio="none" role="img" aria-label="{{tailAria}}" style="position: absolute; inset: 0">
+<path d="{{tailPath}}" fill="none" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke: var(--b1, #554971)"></path>
+<path d="{{tailFaint}}" fill="none" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.35" style="stroke: var(--b1, #554971)"></path>
+</svg>
+<span style="position: absolute; left: 6px; bottom: 3px; font-size: 10.5px; font-weight: 700; color: var(--muted, #4D5A6A)">dry note</span>
+<span style="position: absolute; right: 6px; top: 3px; font-size: 10.5px; font-weight: 700; color: var(--muted, #4D5A6A)">each repeat climbs</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 58px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">INTERVAL</span>
+<div role="group" aria-label="Shimmer interval in semitones" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{ivSeg}}" as="s" hint-placeholder-count="6"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; padding: 0; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 58px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">INSIDE</span>
+<div role="group" aria-label="Which feedback the shimmer sits in" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{placeSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; padding: 0; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<button type="button" aria-pressed="{{inKey.pressed}}" onClick="{{inKey.toggle}}" title="Keeps fifths and other intervals on notes of the shared key" style="height: 24px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid var(--line, #C2CFD9); border-radius: 12px; font-size: 11.5px; font-weight: 700; background: {{inKey.bg}}; color: {{inKey.fg}}"><span style="width: 7px; height: 7px; border-radius: 4px; border: 1.5px solid currentColor; background: {{inKey.dot}}"></span>In key</button>
+</div>
+<div style="display: flex; justify-content: space-between">
+<sc-for list="{{shKnobs}}" as="k" hint-placeholder-count="4"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<span style="font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">Each pass through the feedback is shifted, so tails climb and glow. Smooth uses Patter's soft shifter; turn it down for crisp, glassy repeats.</span>
+</div>
+</section>
+
+<section aria-label="Texture" style="width: 360px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b2, #63768D); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">TEXTURE</h3>
+<span style="font-size: 11.5px; opacity: 0.9">a bed of sound, even with no input</span>
+<button type="button" aria-label="Texture on" aria-pressed="{{txOn.pressed}}" onClick="{{txOn.toggle}}" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: {{txOn.bg}}; color: {{txOn.fg}}; font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>{{txOn.label}}</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 8px 10px 10px; opacity: {{txOn.dim}}">
+<div role="group" aria-label="Texture type" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{typeSeg}}" as="s" hint-placeholder-count="6"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="height: 22px; padding: 0; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<div style="font-size: 11.5px; line-height: 1.35; font-style: italic; color: var(--muted, #4D5A6A)">{{typeNote}}</div>
+<div style="display: flex; justify-content: space-between">
+<sc-for list="{{txKnobs}}" as="k" hint-placeholder-count="4"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 8px">
+<span style="width: 58px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">FEED INTO</span>
+<div role="group" aria-label="Where the texture goes" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{feedSeg}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Duck" style="width: 250px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b3, #36213E); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">DUCK</h3>
+<button type="button" aria-label="Ducking on" aria-pressed="{{dkOn.pressed}}" onClick="{{dkOn.toggle}}" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: {{dkOn.bg}}; color: {{dkOn.fg}}; font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>{{dkOn.label}}</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 8px 10px 10px; opacity: {{dkOn.dim}}">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 50px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">LISTEN</span>
+<div role="group" aria-label="What the ducking listens to" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{dsrcSeg}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 50px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">DIPS</span>
+<div role="group" aria-label="What dips" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{dwhatSeg}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1 1 auto; border: 0; border-radius: 4px; height: 20px; padding: 0 6px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between">
+<sc-for list="{{dkKnobs}}" as="k" hint-placeholder-count="3"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div role="img" aria-label="Ducking now: 6 dB" style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 11.5px; font-style: italic; color: var(--muted, #4D5A6A)">Now</span>
+<span style="position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--track, #D0DCE4); overflow: hidden"><span style="position: absolute; right: 0; top: 0; bottom: 0; width: 34%; background: var(--hot, #C2453B)"></span></span>
+<span style="font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums">−6.0 dB</span>
+</div>
+<span style="font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">The wet sound dips while you play and swells back in the gaps. Sidechain: a kick on another track.</span>
+</div>
+</section>
+
+<section aria-label="Width" style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b4, #2E6E79); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">WIDTH</h3>
+<button type="button" aria-pressed="{{mono.pressed}}" onClick="{{mono.toggle}}" title="Listen in mono for a moment, to check nothing disappears" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: {{mono.bg}}; color: {{mono.fg}}; font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>Hear in mono</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px 10px">
+<div style="display: flex; justify-content: space-around">
+<sc-for list="{{wKnobs}}" as="k" hint-placeholder-count="2"><dc-import name="Knob" k="{{ k }}" hint-size="68px,90px"></dc-import></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; font-size: 11.5px"><span style="font-style: italic; color: var(--muted, #4D5A6A)">Mono-safe</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">+0.62</span></div>
+<div role="img" aria-label="Stereo correlation +0.62: safe in mono" style="position: relative; height: 10px; border-radius: 5px; background: var(--track, #D0DCE4)">
+<span style="position: absolute; left: 50%; top: -2px; width: 1px; height: 14px; background: var(--muted, #4D5A6A)"></span>
+<span style="position: absolute; top: -2px; width: 6px; height: 14px; margin-left: -3px; border-radius: 3px; left: 81%; background: var(--mod, #2B7D88)"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted, #4D5A6A)"><span>−1 cancels</span><span>0</span><span>+1 mono</span></div>
+</div>
+<span style="margin-top: auto; font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">Width widens what is already stereo. Spread makes stereo from a mono source, such as a bass. The lows stay centred: Tone › Low end.</span>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1230,"height":300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sh: true, iv: '12', place: 'amb', inKey: true, tx: true, type: 'air', feed: 'engine', dk: true, dsrc: 'input', dwhat: 'wet', mono: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const K = (label, v, display, size, extra) => Object.assign({ label, v, display, size }, extra || {});
+    const seg = (key, opts) => opts.map(([v, l, a]) => { const on = st[key] === v; return { label: l, aria: a || l, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', pick: () => this.setState({ [key]: v }) }; });
+    const power = (key, band) => { const on = st[key]; return { pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? band : '#FFFFFF', label: on ? 'On' : 'Off', dim: on ? 1 : 0.45, toggle: () => this.setState({ [key]: !on }) }; };
+    const tog = (key) => { const on = st[key]; return { pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', dot: on ? 'currentColor' : 'transparent', toggle: () => this.setState({ [key]: !on }) }; };
+    const semis = parseInt(st.iv, 10);
+    let tailPath = '', tailFaint = '';
+    for (let i = 0; i < 6; i++) {
+      const x = 14 + i * 48, y = 34 - Math.min(28, Math.max(-6, i * semis * 0.35)) + (semis < 0 ? 0 : 0);
+      const seg1 = 'M' + x + ' ' + y.toFixed(1) + 'h28';
+      if (i < 4) tailPath += seg1; else tailFaint += seg1;
+    }
+    const types = [['circuit', 'CIRCUIT', 'The module’s own hiss, the one that wakes up above 75% resonance. It used to be the Self-noise setting.'], ['hiss', 'HISS', 'Steady, soft pink hiss under everything.'], ['air', 'AIR', 'Breathy and high; makes quiet passages feel like a room.'], ['wind', 'WIND', 'Slow gusts that rise and fall on their own.'], ['crackle', 'CRACKLE', 'Dust and pops, like an old record.'], ['tape', 'TAPE', 'Tape hiss with a slow wobble.']];
+    const tnow = types.find((t) => t[0] === st.type) || types[0];
+    return {
+      shOn: power('sh', 'var(--b1, #554971)'),
+      tailPath, tailFaint,
+      tailAria: 'Shimmer: each repeat moves ' + (semis > 0 ? 'up ' : 'down ') + Math.abs(semis) + ' semitones and fades',
+      ivSeg: seg('iv', [['-12', '−12', 'An octave down'], ['5', '+5', 'A fourth up'], ['7', '+7', 'A fifth up'], ['12', '+12', 'An octave up'], ['19', '+19', 'An octave and a fifth up'], ['24', '+24', 'Two octaves up']]),
+      placeSeg: seg('place', [['echo', 'ECHO'], ['amb', 'AMBIENCE'], ['both', 'BOTH']]),
+      inKey: tog('inKey'),
+      shKnobs: [K('Amount', 0.35, '35%', 's', { mod: 0.2, dir: 'up' }), K('Rise', 0.5, '50%', 's'), K('Tone', 0.6, 'Bright', 's'), K('Smooth', 0.7, '70%', 's')],
+      txOn: power('tx', 'var(--b2, #63768D)'),
+      typeSeg: types.map(([v, l]) => { const on = st.type === v; return { label: l, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'var(--raised, #E7EEF3)', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--text, #221A2D)', pick: () => this.setState({ type: v }) }; }),
+      typeNote: tnow[1].charAt(0) + tnow[1].slice(1).toLowerCase() + ': ' + tnow[2],
+      txKnobs: [K('Level', 0.3, '−30 dB', 's', { mod: 0.15, dir: 'both' }), K('Color', 0.55, 'Warm', 's'), K('Motion', 0.4, '40%', 's'), K('Gate', 0.2, '20%', 's')],
+      feedSeg: seg('feed', [['engine', 'THE ENGINE', 'Rings through the resonator, echo and ambience'], ['out', 'THE OUTPUT', 'Added clean, after everything']]),
+      dkOn: power('dk', 'var(--b3, #36213E)'),
+      dsrcSeg: seg('dsrc', [['input', 'INPUT', 'Listens to what comes into Hypnos'], ['side', 'SIDECHAIN', 'Listens to another track sent to the sidechain input']]),
+      dwhatSeg: seg('dwhat', [['wet', 'WET'], ['all', 'WET + TEXTURE']]),
+      dkKnobs: [K('Amount', 0.45, '−9 dB', 's'), K('Threshold', 0.4, '−24 dB', 's'), K('Release', 0.5, '450 ms', 's')],
+      mono: { pressed: st.mono ? 'true' : 'false', bg: st.mono ? '#FFFFFF' : 'transparent', fg: st.mono ? 'var(--b4, #2E6E79)' : '#FFFFFF', toggle: () => this.setState({ mono: !st.mono }) },
+      wKnobs: [K('Width', 0.6, '120%', 'm', { mod: 0.15, dir: 'both' }), K('Spread', 0.25, '8 ms', 'm')]
+    };
+  }
+}
+</script>
+</body>
+</html>

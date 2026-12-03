@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift page: four free-running LFOs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1230px; height: 300px; display: flex; gap: 10px; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+
+<section aria-label="Drift" style="width: 250px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b1, #554971); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">DRIFT</h3>
+<button type="button" aria-label="Randomize Drift: rate, motion, slew, depth, lanes and targets" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px 10px">
+<span style="font-size: 11.5px; line-height: 1.3; color: var(--muted, #4D5A6A)">Four slow LFOs at rates that never line up. The big knob sets how much for all four.</span>
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<dc-import name="Knob" k="{{ driftKnob }}" hint-size="68px,90px"></dc-import>
+<sc-if value="{{notSync}}" hint-placeholder-val="{{ true }}"><dc-import name="Knob" k="{{ rateKnob }}" hint-size="58px,76px"></dc-import></sc-if>
+<sc-if value="{{isSync}}" hint-placeholder-val="{{ false }}"><div style="width: 58px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-bottom: 4px"><span style="font-size: 11.5px; font-style: italic; color: var(--muted, #4D5A6A)">Length</span><button type="button" aria-label="Cycle length" style="height: 22px; padding: 0 5px; display: flex; align-items: center; gap: 3px; background: var(--raised, #E7EEF3); border: 1px solid var(--line, #C2CFD9); border-radius: 6px; color: var(--text, #221A2D); font-size: 11.5px; font-weight: 700">4 bars<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div></sc-if>
+<dc-import name="Knob" k="{{ slewKnob }}" hint-size="58px,76px"></dc-import>
+</div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<sc-for list="{{row2}}" as="k" hint-placeholder-count="1"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+<button type="button" aria-pressed="{{syncPressed}}" onClick="{{syncToggle}}" style="width: 70px; height: 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line, #C2CFD9); border-radius: 12px; font-size: 12px; font-weight: 700; background: {{syncBg}}; color: {{syncFg}}"><span style="width: 8px; height: 8px; border-radius: 4px; border: 1.5px solid currentColor; background: {{syncDot}}"></span>Sync</button>
+</div>
+<div role="group" aria-label="Motion for every lane" style="display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{motionAll}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<div style="width: 520px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
+<section aria-label="Each lane" style="flex: 1; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 24px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b2, #63768D); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 14px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">EACH LANE</h3>
+<span style="font-size: 11.5px; opacity: 0.9">Fastest at the top. Each lane is also a source on the Modulation page.</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 10px 8px">
+<div style="height: 14px; display: flex; align-items: center; gap: 8px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 11.5px; font-style: italic; font-weight: 700; letter-spacing: 0.06em; color: var(--muted, #4D5A6A)">
+<span style="width: 30px">LANE</span><span style="width: 120px">MOTION</span><span style="width: 70px">SPEED</span><span style="width: 64px">SHARE</span><span style="width: 64px">SLEW</span><span style="flex: 1; text-align: right">RATE</span>
+</div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="4">
+<div style="height: 22px; display: flex; align-items: center; gap: 8px">
+<span style="width: 30px; display: flex; align-items: center; gap: 4px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-weight: 700"><span style="width: 6px; height: 14px; border-radius: 2px; background: {{l.col}}"></span>{{l.n}}</span>
+<div role="group" aria-label="{{l.motionLabel}}" style="width: 120px; display: flex; gap: 1px; padding: 1px; box-sizing: border-box; background: var(--raised, #E7EEF3); border-radius: 5px">
+<sc-for list="{{l.motion}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 18px; padding: 0; font-size: 11px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<sc-for list="{{l.sliders}}" as="m" hint-placeholder-count="3">
+<div role="slider" tabindex="0" aria-label="{{m.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{m.now}}" style="width: {{m.w}}; display: flex; align-items: center; gap: 5px; opacity: {{m.op}}">
+<span style="position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--track, #D0DCE4); overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{m.fill}}; background: var(--value, #36213E)"></span></span>
+<span style="width: 30px; text-align: right; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums">{{m.v}}</span>
+</div>
+</sc-for>
+<span style="flex: 1; text-align: right"><span style="padding: 1px 6px; border-radius: 9px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--pill-bg, #36213E); color: var(--pill-fg, #FFFFFF)">{{l.rate}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+<section aria-label="What Drift moves" style="flex: 1; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 24px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b3, #36213E); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 14px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">WHAT DRIFT MOVES</h3>
+<span style="font-size: 11.5px; opacity: 0.9">Defaults shown; pick any target and lane</span>
+<button type="button" style="margin-left: auto; height: 18px; padding: 0 7px; display: flex; align-items: center; gap: 4px; background: #FFFFFF; border: 0; border-radius: 4px; color: var(--b3, #36213E); font-size: 11px; font-weight: 700"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 8px 10px; align-content: space-evenly">
+<sc-for list="{{targets}}" as="t" hint-placeholder-count="6">
+<div style="height: 24px; display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="{{t.tAria}}" style="width: 92px; height: 22px; padding: 0 5px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 600"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.t}}</span><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" aria-label="{{t.lAria}}" style="width: 40px; height: 22px; padding: 0 4px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 700"><span style="width: 5px; height: 12px; border-radius: 2px; background: {{t.col}}"></span>{{t.lane}}</button>
+<div role="slider" tabindex="0" aria-label="{{t.aAria}}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="{{t.now}}" style="position: relative; flex: 1; height: 14px">
+<div style="position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--track, #D0DCE4)"></div>
+<div style="position: absolute; top: 5px; height: 4px; border-radius: 2px; left: {{t.fillL}}; width: {{t.fillW}}; background: var(--mod, #2B7D88)"></div>
+<div style="position: absolute; left: 50%; top: 1px; width: 1px; height: 12px; background: var(--muted, #4D5A6A)"></div>
+</div>
+<span style="width: 36px; text-align: right; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums">{{t.amt}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<section aria-label="Motion now" style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b4, #2E6E79); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">MOTION NOW</h3>
+<span style="font-size: 11.5px; opacity: 0.9">Last 8 seconds, one strip per lane</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; min-height: 0">
+<sc-for list="{{strips}}" as="s" hint-placeholder-count="4">
+<div style="flex: 1; display: flex; align-items: center; gap: 8px; min-height: 0">
+<span style="width: 40px; display: flex; flex-direction: column; font-family: 'Barlow Semi Condensed', sans-serif; line-height: 1.1"><span style="font-size: 14px; font-weight: 700; color: {{s.col}}">{{s.n}}</span><span style="font-family: Barlow, sans-serif; font-size: 10.5px; color: var(--muted, #4D5A6A)">{{s.ratio}}</span></span>
+<div style="position: relative; flex: 1; height: 100%; min-width: 0; background: var(--graph, #EBF3F7); border: 1px solid var(--line, #C2CFD9); border-radius: 5px; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 300 40" preserveAspectRatio="none" role="img" aria-label="{{s.aria}}" style="position: absolute; inset: 0"><path d="M0 20H300" fill="none" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--line, #C2CFD9)"></path><path d="{{s.d}}" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke: {{s.col}}"></path></svg>
+<span style="position: absolute; right: -5px; width: 10px; height: 10px; margin-top: -5px; border-radius: 5px; top: {{s.dotY}}; background: {{s.col}}; border: 2px solid var(--panel, #F5F9FB)"></span>
+</div>
+<span style="width: 38px; text-align: right; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">{{s.now}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1230,"height":300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sync: false, motion: 'smooth', lane: ['main', 'stepped', 'main', 'smooth'] };
+  }
+  renderVals() {
+    const st = this.state;
+    const K = (label, v, display, size, extra) => Object.assign({ label, v, display, size }, extra || {});
+    const sel = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)' });
+    const cols = ['var(--d1, #1F6E79)', 'var(--d2, #3D7F9C)', 'var(--d3, #63768D)', 'var(--d4, #554971)'];
+    const ratio = [1.618, 1.414, 1.0, 0.785], rlabel = ['×φ', '×√2', '×1', '×π/4'];
+    const speed = [1, 1, 1, 1], share = [1, 0.8, 1, 0.6], slewv = [0.4, 0.4, 0.4, 0.4];
+    const base = 0.12 / 0.785;
+    const stepped = (i) => st.lane[i] === 'stepped' || (st.lane[i] === 'main' && st.motion === 'stepped');
+    const lanes = ratio.map((r, i) => {
+      const hz = base * r * speed[i];
+      return {
+        n: 'D' + (i + 1), col: cols[i], motionLabel: 'Drift ' + (i + 1) + ' motion',
+        motion: [['main', 'MAIN', 'Follows the main Motion'], ['smooth', 'SMOOTH', 'Smooth'], ['stepped', 'STEP', 'Stepped']].map(([v, l, a]) => Object.assign({ label: l, aria: a, pick: () => { const ls = st.lane.slice(); ls[i] = v; this.setState({ lane: ls }); } }, sel(st.lane[i] === v))),
+        sliders: [
+          { v: '×' + speed[i].toFixed(2), fill: ((Math.log2(speed[i]) + 2) / 4 * 100) + '%', w: '70px', op: 1, now: 50, aria: 'Drift ' + (i + 1) + ' speed, 0.25 to 4 times' },
+          { v: Math.round(share[i] * 100) + '%', fill: share[i] * 100 + '%', w: '64px', op: 1, now: Math.round(share[i] * 100), aria: 'Drift ' + (i + 1) + ' share of the main amount' },
+          { v: Math.round(slewv[i] * 100) + '%', fill: slewv[i] * 100 + '%', w: '64px', op: stepped(i) ? 1 : 0.35, now: Math.round(slewv[i] * 100), aria: 'Drift ' + (i + 1) + ' slew, used when stepped' }
+        ],
+        rate: st.sync ? ['2.5 bars', '2.8 bars', '4 bars', '5.1 bars'][i] : hz.toFixed(3) + ' Hz'
+      };
+    });
+    const strips = ratio.map((r, i) => {
+      const f = r * speed[i] * 0.0105;
+      let d = '', hold = 0, last = -1, lastV = 0;
+      for (let x = 0; x <= 300; x += 1.5) {
+        let v = 0.65 * Math.sin(2 * Math.PI * (x * f + i * 0.21)) + 0.35 * Math.sin(2 * Math.PI * (x * f * 1.618 + i * 0.37));
+        if (stepped(i)) { const s = Math.floor(x * f * 8); if (s !== last) { last = s; hold = v; } v = hold; }
+        lastV = v * share[i];
+        d += (x ? ' L' : 'M') + x + ' ' + (20 - 16 * lastV).toFixed(2);
+      }
+      return { n: 'D' + (i + 1), ratio: rlabel[i], col: cols[i], d, dotY: ((20 - 16 * lastV) / 40 * 100).toFixed(1) + '%', now: (lastV >= 0 ? '+' : '−') + Math.abs(Math.round(lastV * 100)) + '%', aria: 'Drift ' + (i + 1) + ' over the last 8 seconds' };
+    });
+    const tg = [['Filter cutoff', 'Σ', 1, 'up'], ['Filter morph', 'D1', 0.4, 'both'], ['Resonator tune', 'D2', 0.25, 'both'], ['Echo density', 'D3', 0.15, 'down'], ['Spacetime', 'D4', 0.3, 'both'], ['Output pan', 'Σ', 0.5, 'both']];
+    const laneCol = { 'Σ': 'var(--text, #221A2D)', D1: cols[0], D2: cols[1], D3: cols[2], D4: cols[3] };
+    return {
+      driftKnob: K('Drift', 0.55, '55%', 'm'),
+      notSync: !st.sync, isSync: st.sync,
+      rateKnob: K('Rate', 0.3, '0.12 Hz', 's'),
+      slewKnob: K('Slew', 0.4, '40%', 's'),
+      row2: [K('Depth', 0.5, '±12 st', 's')],
+      syncPressed: st.sync ? 'true' : 'false', syncBg: st.sync ? 'var(--pill-bg, #36213E)' : 'transparent', syncFg: st.sync ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', syncDot: st.sync ? 'currentColor' : 'transparent',
+      syncToggle: () => this.setState({ sync: !st.sync }),
+      motionAll: [['smooth', 'SMOOTH'], ['stepped', 'STEPPED']].map(([v, l]) => Object.assign({ label: l, pick: () => this.setState({ motion: v, lane: ['main', 'main', 'main', 'main'] }) }, sel(st.motion === v))),
+      lanes,
+      strips,
+      targets: tg.map(([t, lane, a, dir]) => {
+        const p = a * 50;
+        return { t, lane, col: laneCol[lane], tAria: 'Target: ' + t, lAria: 'Lane: ' + (lane === 'Σ' ? 'all four mixed' : lane), aAria: 'Amount for ' + t,
+          amt: (dir === 'up' ? '+' : dir === 'down' ? '−' : '±') + Math.round(a * 100) + '%', now: dir === 'down' ? -Math.round(a * 100) : Math.round(a * 100),
+          fillL: (dir === 'up' ? 50 : 50 - p) + '%', fillW: (dir === 'both' ? 2 * p : p) + '%' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

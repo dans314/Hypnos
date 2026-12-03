@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modulation page: 16-slot matrix and macros</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="Modulation" style="width: 1230px; height: 300px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 10px; background: var(--b2, #63768D); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">MOD</h3>
+<span style="font-size: 11.5px; opacity: 0.92">Pick a source and a target, then drag the amount: right pushes the target up from its knob, left pulls it down. → one way (the default) · Shift-click a bar for ↔ both ways.</span>
+<button type="button" aria-label="Random: the whole matrix (sources, targets, amounts)" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; min-height: 0">
+<div style="height: 22px; flex-shrink: 0; display: flex; align-items: center; gap: 12px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">MACROS</span>
+<sc-for list="{{macros}}" as="m" hint-placeholder-count="8">
+<div role="slider" tabindex="0" aria-label="{{m.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{m.now}}" style="flex: 1; display: flex; align-items: center; gap: 5px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12.5px; font-weight: 700">{{m.l}}</span>
+<span style="position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--track, #D0DCE4); overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{m.w}}; background: var(--value, #36213E)"></span></span>
+<span style="width: 24px; text-align: right; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted, #4D5A6A)">{{m.v}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(8, minmax(0, 1fr)); column-gap: 18px; row-gap: 4px; min-height: 0">
+<sc-for list="{{slots}}" as="r" hint-placeholder-count="16">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px; border-radius: 5px; background: {{r.rowBg}}; opacity: {{r.op}}">
+<span style="width: 18px; text-align: right; font-size: 11.5px; font-weight: 600; color: var(--muted, #4D5A6A)">{{r.k}}</span>
+<button type="button" aria-label="{{r.sAria}}" style="width: 104px; height: 20px; padding: 0 5px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: {{r.sCol}}; font-size: 11.5px; font-weight: 700"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.s}}</span><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" aria-label="{{r.tAria}}" style="width: 138px; height: 20px; padding: 0 5px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 600"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.t}}</span><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" aria-label="{{r.aAria}}" onClick="{{r.toggle}}" title="Drag to set the amount. Shift-click for both ways." style="position: relative; flex: 1; height: 18px; padding: 0; border: 0; background: transparent">
+<span style="position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--track, #D0DCE4)"></span>
+<span style="position: absolute; top: 6px; height: 6px; border-radius: 3px; left: {{r.fillL}}; width: {{r.fillW}}; background: var(--mod, #2B7D88)"></span>
+<span style="position: absolute; left: 50%; top: 2px; width: 1px; height: 14px; background: var(--muted, #4D5A6A)"></span>
+</button>
+<span style="width: 48px; text-align: right; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums">{{r.amt}}</span>
+<span role="img" aria-label="{{r.mAria}}" style="position: relative; width: 6px; height: 16px; border-radius: 2px; background: var(--track, #D0DCE4); overflow: hidden"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: {{r.meter}}; background: var(--mod, #2B7D88)"></span></span>
+<button type="button" aria-label="{{r.dAria}}" style="width: 20px; height: 20px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: var(--muted, #4D5A6A)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.5" fill="currentColor"></circle><circle cx="15" cy="15" r="1.5" fill="currentColor"></circle></svg></button>
+<button type="button" aria-label="{{r.cAria}}" style="width: 20px; height: 20px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: var(--muted, #4D5A6A)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1230,"height":300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { both: { 2: true, 3: true, 6: true } };
+  }
+  renderVals() {
+    const st = this.state;
+    const filled = [
+      ['LFO 1', 'Filter cutoff', 0.35], ['Drift 1', 'Filter morph', 0.3], ['LFO 2', 'Resonator tune', 0.25], ['Drift 3', 'Echo density', -0.15],
+      ['Follower', 'Echo repeats', 0.4], ['Drift 2', 'Spacetime', 0.2], ['Macro 1', 'Ambience decay', 0.5], ['Slice trigger', 'LFO 3 restart', 1],
+      ['Velocity', 'Drive amount', 0.3], ['Mod wheel', 'Loop feedback', -0.25], ['Drift mix', 'Output pan', 0.5], ['Random', 'Slice chance', 0.2],
+      ['Journey X', 'Shimmer amount', 0.3]
+    ];
+    const meters = [70, 45, 30, 60, 55, 25, 50, 100, 64, 0, 40, 33, 48];
+    const slots = Array.from({ length: 16 }, (_, i) => {
+      const f = filled[i], k = i + 1;
+      if (!f) return { k, s: 'None', t: '—', sCol: 'var(--muted, #4D5A6A)', amt: '', fillL: '50%', fillW: '0%', meter: '0%', op: 0.55, rowBg: 'transparent',
+        sAria: 'Slot ' + k + ' source: none', tAria: 'Slot ' + k + ' target', aAria: 'Slot ' + k + ' amount', mAria: 'Slot ' + k + ' activity', dAria: 'Random: slot ' + k, cAria: 'Copy or paste slot ' + k, toggle: undefined };
+      const [s, t, a] = f, both = !!st.both[k], p = Math.abs(a) * 50;
+      const fillL = both ? 50 - p : a >= 0 ? 50 : 50 - p, fillW = both ? 2 * p : p;
+      return {
+        k, s, t, sCol: 'var(--mod, #2B7D88)', op: 1, rowBg: 'var(--raised, #E7EEF3)',
+        amt: (both ? '↔ ±' : a >= 0 ? '+' : '−') + Math.round(Math.abs(a) * 100) + '%',
+        fillL: fillL + '%', fillW: fillW + '%', meter: meters[i] + '%',
+        sAria: 'Slot ' + k + ' source: ' + s, tAria: 'Slot ' + k + ' target: ' + t, aAria: 'Slot ' + k + ' amount ' + Math.round(a * 100) + '%' + (both ? ', both ways' : ''),
+        mAria: 'Slot ' + k + ' activity', dAria: 'Random: slot ' + k + ' (source, target, amount)', cAria: 'Copy or paste slot ' + k,
+        toggle: () => this.setState({ both: Object.assign({}, st.both, { [k]: !both }) })
+      };
+    });
+    return {
+      macros: [0.6, 0.25, 0.8, 0.4, 0.5, 0.15, 0.7, 0.3].map((v, i) => ({ l: 'M' + (i + 1), w: Math.round(v * 100) + '%', v: Math.round(v * 100), now: Math.round(v * 100), aria: 'Macro ' + (i + 1) })),
+      slots
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hypnos plugin window v5</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sk-plum.md-light{--bg:#D8E4EC;--panel:#F5F9FB;--raised:#E7EEF3;--line:#C2CFD9;--text:#221A2D;--muted:#4D5A6A;--b1:#554971;--b2:#63768D;--b3:#36213E;--b4:#2E6E79;--value:#36213E;--track:#D0DCE4;--knob:#FFFFFF;--ptr:#36213E;--mod:#2B7D88;--on-mod:#FFFFFF;--pill-bg:#36213E;--pill-fg:#FFFFFF;--accent:#554971;--hot:#C2453B;--midi:#3D5FA8;--wave:#8497AB;--wave-hi:#554971;--graph:#EBF3F7;--glow:#CFF6FC;--d1:#1F6E79;--d2:#3D7F9C;--d3:#63768D;--d4:#554971}
+.sk-plum.md-dark{--bg:#1A1221;--panel:#2A1C33;--raised:#36213E;--line:#4C3E62;--text:#F1FBFF;--muted:#B5C0D3;--b1:#554971;--b2:#63768D;--b3:#6A4A7E;--b4:#2F5F6E;--value:#B8F3FF;--track:#4A3B5C;--knob:#3A2A47;--ptr:#B8F3FF;--mod:#8AC6D0;--on-mod:#1A1221;--pill-bg:#B8F3FF;--pill-fg:#231A2E;--accent:#8AC6D0;--hot:#FF7466;--midi:#8FB2FF;--wave:#63768D;--wave-hi:#B8F3FF;--graph:#211629;--glow:#3E3357;--d1:#B8F3FF;--d2:#8AC6D0;--d3:#9FB3CC;--d4:#A99BD0}
+.sk-tide.md-light{--bg:#DDEEF0;--panel:#F4FAFB;--raised:#E4F1F3;--line:#BFD6DA;--text:#10262C;--muted:#3F5A61;--b1:#1F4252;--b2:#35575F;--b3:#2E6E79;--b4:#4A5466;--value:#1F4252;--track:#CFE2E5;--knob:#FFFFFF;--ptr:#1F4252;--mod:#6A4FA3;--on-mod:#FFFFFF;--pill-bg:#1F4252;--pill-fg:#FFFFFF;--accent:#2E6E79;--hot:#C2453B;--midi:#3D5FA8;--wave:#86A9B0;--wave-hi:#1F4252;--graph:#EAF5F7;--glow:#C9F1F7;--d1:#1F4252;--d2:#2E6E79;--d3:#4A7F8A;--d4:#6A4FA3}
+.sk-tide.md-dark{--bg:#0F1C22;--panel:#172A32;--raised:#1E3640;--line:#35575F;--text:#E8FAFF;--muted:#A7C2CB;--b1:#3C334E;--b2:#4A5466;--b3:#35575F;--b4:#1F4252;--value:#B8F3FF;--track:#2E4A54;--knob:#24414B;--ptr:#B8F3FF;--mod:#C3B2F0;--on-mod:#172A32;--pill-bg:#8AC6D0;--pill-fg:#0F1C22;--accent:#8AC6D0;--hot:#FF7A6B;--midi:#9DB8FF;--wave:#4A6670;--wave-hi:#8AC6D0;--graph:#132329;--glow:#24434E;--d1:#B8F3FF;--d2:#8AC6D0;--d3:#A7C2CB;--d4:#C3B2F0}
+.sk-slate.md-light{--bg:#DFE3EA;--panel:#F6F7FA;--raised:#E9ECF1;--line:#C7CDD8;--text:#1C2230;--muted:#4C5566;--b1:#63768D;--b2:#4A5466;--b3:#554971;--b4:#36213E;--value:#2E3A4F;--track:#D3D8E1;--knob:#FFFFFF;--ptr:#2E3A4F;--mod:#2B7D88;--on-mod:#FFFFFF;--pill-bg:#2E3A4F;--pill-fg:#FFFFFF;--accent:#63768D;--hot:#C2453B;--midi:#3D5FA8;--wave:#8D99AB;--wave-hi:#4A5466;--graph:#EEF1F5;--glow:#D7F3F8;--d1:#2B7D88;--d2:#63768D;--d3:#554971;--d4:#36213E}
+.sk-slate.md-dark{--bg:#14181F;--panel:#1E2430;--raised:#28303D;--line:#3D4757;--text:#EEF3F8;--muted:#B0BACA;--b1:#4A5466;--b2:#63768D;--b3:#554971;--b4:#2F5F6E;--value:#B8F3FF;--track:#343D4C;--knob:#2B3443;--ptr:#B8F3FF;--mod:#8AC6D0;--on-mod:#14181F;--pill-bg:#DDE6F0;--pill-fg:#1E2430;--accent:#8AC6D0;--hot:#FF7466;--midi:#8FB2FF;--wave:#56637A;--wave-hi:#B8F3FF;--graph:#191E27;--glow:#2C3A4C;--d1:#B8F3FF;--d2:#8AC6D0;--d3:#A9B6CC;--d4:#B9A7E6}
+a{color:var(--accent)}a:hover{color:var(--text)}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default}
+</style>
+</helmet>
+<div class="{{skinClass}}" style="position: relative; width: 1280px; height: 1010px; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); color: var(--text); font-family: Barlow, system-ui, sans-serif">
+
+<header style="height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px">
+<div style="width: 260px; display: flex; align-items: center; gap: 10px">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke-width="1.6" style="stroke: var(--line)"></circle><path d="M5 14c3 5 7 7 10 7s7-2 10-7" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke: var(--value)"></path><path d="M9 20l-1.5 3M15 21.5V25M21 20l1.5 3" fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--value)"></path><circle cx="23" cy="8" r="2.6" style="fill: var(--mod)"></circle></svg>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 20px; font-style: italic; font-weight: 700; letter-spacing: 0.14em; line-height: 22px">HYPNOS</span>
+<span style="font-size: 11px; line-height: 13px; color: var(--muted)">Atmosphere machine · tentative name</span>
+</div>
+</div>
+<div style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px">
+<button type="button" aria-label="Previous preset" onClick="{{presetPrev}}" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button type="button" aria-label="Open preset browser" aria-expanded="{{presetOpenAttr}}" onClick="{{presetToggle}}" style="width: 200px; height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 13px; font-weight: 600"><span><span style="color: var(--muted); font-weight: 500">Tests / </span>{{presetName}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" aria-label="Next preset" onClick="{{presetNext}}" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button type="button" style="height: 30px; padding: 0 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 12.5px; font-weight: 600">Save</button>
+<button type="button" aria-label="{{keyAria}}" onClick="{{keyPick}}" title="The key every page shares: resonator, shimmer and slice pitch. Click to edit it on the Resonator tab." style="height: 30px; padding: 0 10px; display: flex; align-items: center; gap: 7px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 12.5px; font-weight: 600"><span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 11.5px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted)">KEY</span>{{keyLabel}}</button>
+</div>
+<div style="width: 300px; display: flex; justify-content: flex-end; align-items: center; gap: 6px">
+<button type="button" aria-label="Undo" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+<button type="button" aria-label="Redo" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"></path><path d="M20 9H10a6 6 0 0 0 0 12h3"></path></svg></button>
+<div role="group" aria-label="Scenes" title="Click a scene to glide to it. Capture and Journey are on the Scenes tab." style="display: flex; align-items: center; gap: 2px; padding: 2px 2px 2px 7px; background: var(--raised); border-radius: 6px">
+<span style="font-size: 11px; font-weight: 600; color: var(--muted); margin-right: 3px">Scene</span>
+<sc-for list="{{sceneSeg}}" as="o" hint-placeholder-count="4"><button type="button" aria-label="{{o.aria}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="border: 0; border-radius: 4px; height: 24px; width: 24px; font-size: 12.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+<button type="button" aria-pressed="{{learnPressed}}" onClick="{{learnPick}}" style="height: 30px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 12.5px; font-weight: 600; background: {{learnBg}}; color: {{learnFg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="7.5" cy="12" r="1" fill="currentColor"></circle><circle cx="9" cy="8.5" r="1" fill="currentColor"></circle><circle cx="12" cy="7.5" r="1" fill="currentColor"></circle><circle cx="15" cy="8.5" r="1" fill="currentColor"></circle><circle cx="16.5" cy="12" r="1" fill="currentColor"></circle></svg>Learn</button>
+</div>
+</header>
+
+<section aria-label="Engine" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 26px; display: flex; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 19px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">ENGINE</h2>
+<div style="display: flex; align-items: center; gap: 3px">
+<sc-for list="{{chain}}" as="c" hint-placeholder-count="7">
+<sc-if value="{{c.arrow}}" hint-placeholder-val="{{ true }}"><svg width="14" height="10" viewBox="0 0 16 10" aria-hidden="true" style="color: var(--muted)"><path d="M1 5h12M10 1.5L14 5l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<button type="button" disabled="{{c.disabled}}" aria-label="{{c.aria}}" onClick="{{c.pick}}" style="height: 22px; padding: 0 8px; display: flex; align-items: center; gap: 4px; border-radius: 11px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em">
+<sc-if value="{{c.movable}}" hint-placeholder-val="{{ false }}"><svg width="7" height="11" viewBox="0 0 8 12" aria-hidden="true" style="fill: currentColor"><circle cx="2" cy="2" r="1.2"></circle><circle cx="6" cy="2" r="1.2"></circle><circle cx="2" cy="6" r="1.2"></circle><circle cx="6" cy="6" r="1.2"></circle><circle cx="2" cy="10" r="1.2"></circle><circle cx="6" cy="10" r="1.2"></circle></svg></sc-if>{{c.label}}</button>
+</sc-for>
+</div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 6px">
+<div role="group" aria-label="Random amount" style="display: flex; align-items: center; gap: 2px; padding: 2px 2px 2px 7px; background: var(--raised); border-radius: 6px">
+<span style="font-size: 11px; font-weight: 600; color: var(--muted); margin-right: 2px">Amount</span>
+<sc-for list="{{ramtSeg}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 6px; font-size: 11.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+<button type="button" aria-label="Undo random" title="Undo the last randomize" style="width: 28px; height: 26px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+<button type="button" title="Click to randomize. Hold to morph: the longer you hold, the slower it glides" style="height: 26px; padding: 0 10px; display: flex; align-items: center; gap: 6px; background: var(--pill-bg); border: 0; border-radius: 6px; color: var(--pill-fg); font-size: 12px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.3" fill="currentColor"></circle><circle cx="15" cy="15" r="1.3" fill="currentColor"></circle><circle cx="15" cy="9" r="1.3" fill="currentColor"></circle><circle cx="9" cy="15" r="1.3" fill="currentColor"></circle></svg>Randomize</button>
+<span style="font-size: 11.5px; color: var(--muted)">Slew <span style="padding: 1px 6px; border-radius: 9px; font-weight: 700; background: var(--pill-bg); color: var(--pill-fg)">0.20 s</span></span>
+</div>
+</div>
+<div style="height: 258px; display: flex; gap: 8px">
+
+<div style="width: 310px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--b1); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">FILTER 1</h3>
+<span style="font-size: 11px; font-weight: 600; opacity: 0.9">in the engine</span>
+<button type="button" aria-label="Randomize filter" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+<button type="button" aria-label="Filter on" aria-pressed="{{pwFilter.pressed}}" onClick="{{pwFilter.toggle}}" style="width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.6); border-radius: 11px; background: {{pwFilter.bg}}; color: {{pwFilter.fg}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"></path><path d="M7 6.5a7 7 0 1 0 10 0"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 8px 10px; opacity: {{pwFilter.dim}}">
+<div style="display: flex; gap: 6px; align-items: center">
+<div role="group" aria-label="Filter family" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px">
+<sc-for list="{{famSeg}}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<button type="button" aria-label="Choose filter model" style="flex: 1; min-width: 0; height: 24px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 12px; font-weight: 600"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{famModel}}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<sc-for list="{{filterKnobs}}" as="k" hint-placeholder-count="3"><dc-import name="Knob" k="{{ k }}" hint-size="88px,114px"></dc-import></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="font-size: 11.5px; font-weight: 600; color: var(--muted)">Position</span>
+<div role="group" aria-label="Filter position in the engine" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px">
+<sc-for list="{{fposSeg}}" as="s" hint-placeholder-count="4"><button type="button" aria-label="{{s.aria}}" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="width: 26px; border: 0; border-radius: 4px; height: 18px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<span style="margin-left: auto; font-size: 11.5px; color: var(--muted)">Filter 2 · <b style="color: var(--text)">Tone tab</b></span>
+</div>
+<div role="slider" tabindex="0" aria-label="{{filterLevel.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{filterLevel.now}}" style="align-self: stretch; height: 18px; flex-shrink: 0; display: flex; align-items: center; gap: 7px">
+<span style="width: 32px; font-size: 11.5px; font-style: italic; color: var(--muted)">{{filterLevel.l}}</span>
+<span style="position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--track)"><span style="position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; width: {{filterLevel.h}}; background: var(--value)"></span><span style="position: absolute; top: -4px; width: 8px; height: 12px; margin-left: -4px; box-sizing: border-box; border-radius: 3px; left: {{filterLevel.h}}; background: var(--pill-bg); border: 1.5px solid var(--panel)"></span></span>
+<span style="width: 34px; text-align: right; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums">{{filterLevel.v}}</span>
+</div>
+</div>
+</div>
+
+<sc-for list="{{fxCards}}" as="f" hint-placeholder-count="3">
+<div style="width: 230px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: {{f.band}}; color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">{{f.title}}</h3>
+<span style="font-size: 11px; font-weight: 600; opacity: 0.9">{{f.badge}}</span>
+<button type="button" aria-label="{{f.diceLabel}}" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+<button type="button" aria-label="{{f.powerLabel}}" aria-pressed="{{f.pw.pressed}}" onClick="{{f.pw.toggle}}" style="width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.6); border-radius: 11px; background: {{f.pw.bg}}; color: {{f.pw.fg}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"></path><path d="M7 6.5a7 7 0 1 0 10 0"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 10px 8px; opacity: {{f.pw.dim}}">
+<dc-import name="Knob" k="{{ f.big }}" hint-size="88px,114px"></dc-import>
+<div style="display: flex; gap: 16px">
+<sc-for list="{{f.small}}" as="k" hint-placeholder-count="2"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div role="slider" tabindex="0" aria-label="{{f.mix.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{f.mix.now}}" style="align-self: stretch; height: 18px; flex-shrink: 0; display: flex; align-items: center; gap: 7px">
+<span style="width: 32px; font-size: 11.5px; font-style: italic; color: var(--muted)">{{f.mix.l}}</span>
+<span style="position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--track)"><span style="position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; width: {{f.mix.h}}; background: var(--value)"></span><span style="position: absolute; top: -4px; width: 8px; height: 12px; margin-left: -4px; box-sizing: border-box; border-radius: 3px; left: {{f.mix.h}}; background: var(--pill-bg); border: 1.5px solid var(--panel)"></span></span>
+<span style="width: 34px; text-align: right; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums">{{f.mix.v}}</span>
+</div>
+</div>
+</div>
+</sc-for>
+
+<div style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--b3); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">OUTPUT</h3>
+<span title="Safety limiter: always on, keeps the output under −0.3 dBFS. Lights when it is working." style="margin-left: auto; height: 16px; padding: 0 6px; display: flex; align-items: center; gap: 4px; border: 1px solid rgba(255,255,255,0.6); border-radius: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{limDot}}"></span>LIMIT</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 8px 10px">
+<div style="position: relative; height: 44px; flex-shrink: 0; background: var(--graph); border: 1px solid var(--line); border-radius: 6px; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 200 44" preserveAspectRatio="none" role="img" aria-label="Output scope, left and right channels" style="position: absolute; inset: 0"><path d="M0 22H200" fill="none" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--line)"></path><path d="{{scopeR}}" fill="none" stroke-width="1.4" vector-effect="non-scaling-stroke" style="stroke: var(--wave)"></path><path d="{{scopeL}}" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke" style="stroke: var(--wave-hi)"></path></svg>
+<span style="position: absolute; left: 5px; top: 2px; font-size: 10px; font-weight: 700; color: var(--muted)">SCOPE</span>
+</div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<dc-import name="Knob" k="{{ outMix }}" hint-size="58px,76px"></dc-import>
+<div role="img" aria-label="{{meterAria}}" style="display: flex; flex-direction: column; align-items: center; gap: 3px">
+<div style="display: flex; gap: 3px">
+<sc-for list="{{meters}}" as="m" hint-placeholder-count="2"><span style="position: relative; width: 6px; height: 58px; border-radius: 2px; background: var(--track); overflow: hidden"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: {{m.h}}; background: var(--mod)"></span><span style="position: absolute; left: 0; right: 0; height: 2px; bottom: {{m.peak}}; background: var(--text)"></span></span></sc-for>
+</div>
+<span style="font-size: 10px; font-weight: 700; color: var(--muted)">L R</span>
+</div>
+<dc-import name="Knob" k="{{ outLevel }}" hint-size="58px,76px"></dc-import>
+</div>
+<button type="button" aria-pressed="{{frzPressed}}" onClick="{{frzToggle}}" title="Holds the echo and ambience forever while new input passes by. The looper keeps playing." style="height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid {{frzBorder}}; border-radius: 6px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.12em; background: {{frzBg}}; color: {{frzFg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"></path><path d="M9 4l3 2.5L15 4M9 20l3-2.5 3 2.5"></path></svg>FREEZE</button>
+<div style="display: flex; gap: 6px">
+<button type="button" onClick="{{killTails}}" title="Empties the echo, ambience and resonator at once, and turns Freeze off" style="flex: 1; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--text); font-size: 11.5px; font-weight: 700">Kill tails</button>
+<button type="button" onClick="{{killFb}}" title="Drops every feedback (echo, ambience, resonator, looper) to zero, then eases back over one second" style="flex: 1; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--text); font-size: 11.5px; font-weight: 700">Kill feedback</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Looper" style="height: 240px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 10px; background: var(--b4); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">LOOPER</h3>
+<span style="display: flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: 9px; background: #FFFFFF; color: {{badgeColor}}; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{badgeColor}}"></span>{{badgeText}}</span>
+<div role="group" aria-label="Looper mode" style="display: flex; gap: 2px; padding: 2px; border: 1px solid rgba(255,255,255,0.6); border-radius: 6px">
+<sc-for list="{{lmodeSeg}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="border: 0; border-radius: 4px; height: 18px; padding: 0 9px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<span style="font-size: 11.5px; opacity: 0.9">Sound-on-sound · 6.40 s of 30 s · 4 bars at 150 BPM · {{sliceCount}} slices</span>
+<label style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 11.5px"><input type="checkbox" checked="{{saveLoop}}" onChange="{{saveToggle}}" style="margin: 0; accent-color: #FFFFFF">Save loop audio with project</label>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px; min-height: 0">
+<div style="flex: 1; display: flex; gap: 14px; min-height: 0">
+<div style="position: relative; flex: 1; min-width: 0; background: var(--graph); border: 1px solid var(--line); border-radius: 6px; overflow: hidden">
+<sc-if value="{{hasLoop}}" hint-placeholder-val="{{ true }}">
+<svg width="100%" height="100%" viewBox="0 0 600 92" preserveAspectRatio="none" role="img" aria-label="{{waveAria}}" style="position: absolute; inset: 0">
+<rect x="384" y="0" width="216" height="92" style="fill: var(--raised)"></rect>
+<rect x="{{sliceHiX}}" y="0" width="{{sliceHiW}}" height="92" opacity="{{sliceOp}}" style="fill: var(--glow)"></rect>
+<path d="{{wavePlayed}}" style="fill: var(--wave-hi)"></path>
+<path d="{{waveRest}}" style="fill: var(--wave)"></path>
+<path d="{{sliceLines}}" fill="none" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity="{{sliceOp}}" style="stroke: var(--text)"></path>
+<line x1="384" y1="0" x2="384" y2="92" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" style="stroke: var(--accent)"></line>
+<line x1="{{playX}}" y1="0" x2="{{playX}}" y2="92" stroke-width="2.5" vector-effect="non-scaling-stroke" style="stroke: var(--hot)"></line>
+</svg>
+<sc-if value="{{isSlice}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{sliceTags}}" as="t" hint-placeholder-count="8"><span style="position: absolute; top: 3px; left: {{t.x}}; padding: 0 3px; border-radius: 3px; font-size: 10px; font-weight: 700; line-height: 13px; background: {{t.bg}}; color: {{t.fg}}">{{t.n}}</span></sc-for>
+</sc-if>
+<span style="position: absolute; right: 6px; bottom: 3px; font-size: 10.5px; color: var(--muted)">30 s buffer</span>
+</sc-if>
+<sc-if value="{{noLoop}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12.5px; color: var(--muted)">Empty. Press Record to capture the input or the post-FX output.</div>
+</sc-if>
+</div>
+<div role="group" aria-label="Slice pads, played by MIDI notes C1 to D#2" style="width: 152px; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 3px; opacity: {{sliceCtlOp}}">
+<sc-for list="{{pads}}" as="p" hint-placeholder-count="16"><button type="button" aria-label="{{p.aria}}" style="padding: 0 3px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; border: 1px {{p.border}} var(--line); border-radius: 4px; background: {{p.bg}}; color: {{p.fg}}; opacity: {{p.op}}; line-height: 1"><span style="font-size: 11px; font-weight: 700">{{p.n}}</span><span style="font-size: 9.5px; font-weight: 600; opacity: 0.8">{{p.note}}</span></button></sc-for>
+</div>
+<div style="width: 214px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; gap: 4px">
+<button type="button" aria-label="Record" aria-pressed="{{tRec.pressed}}" onClick="{{recPick}}" style="width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: {{tRec.bg}}; color: {{tRec.fg}}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"></circle></svg></button>
+<button type="button" aria-label="Play or stop" aria-pressed="{{tPlay.pressed}}" onClick="{{playPick}}" style="width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: {{tPlay.bg}}; color: {{tPlay.fg}}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg></button>
+<button type="button" aria-label="Overdub (sound-on-sound)" aria-pressed="{{tOd.pressed}}" onClick="{{odPick}}" style="width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: {{tOd.bg}}; color: {{tOd.fg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8.5v7M8.5 12h7"></path></svg></button>
+<button type="button" aria-label="Undo last layer" style="width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+<button type="button" aria-label="Clear loop" onClick="{{clearPick}}" style="width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--text)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" aria-label="Reverse" aria-pressed="{{tRev.pressed}}" onClick="{{revPick}}" style="width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: {{tRev.bg}}; color: {{tRev.fg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"></path></svg></button>
+</div>
+<div role="group" aria-label="Loop speed" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px">
+<sc-for list="{{speedSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 18px; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{loopOpts}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="width: 50px; font-size: 11.5px; font-weight: 600; color: var(--muted)">{{g.label}}</span>
+<div role="group" aria-label="{{g.label}}" style="flex: 1; display: flex; gap: 2px; padding: 1px; background: var(--raised); border-radius: 5px">
+<sc-for list="{{g.seg}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 16px; font-size: 11px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="height: 78px; flex-shrink: 0; display: flex; align-items: flex-end; gap: 16px">
+<div style="display: flex; gap: 4px">
+<sc-for list="{{loopKnobs}}" as="k" hint-placeholder-count="3"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div style="width: 1px; align-self: stretch; background: var(--line)"></div>
+<div style="display: flex; align-items: flex-end; gap: 16px; opacity: {{sliceCtlOp}}">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px">
+<div style="height: 22px; display: flex; align-items: center; gap: 8px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted)">CHOP</span>
+<sc-if value="{{isRegions}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Number of regions" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px"><sc-for list="{{regionsSeg}}" as="s" hint-placeholder-count="5"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="border: 0; border-radius: 4px; height: 18px; padding: 0 7px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{isTransient}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: var(--muted)">Threshold <b style="padding: 0 5px; border-radius: 8px; background: var(--pill-bg); color: var(--pill-fg)">40%</b> · Min gap <b style="padding: 0 5px; border-radius: 8px; background: var(--pill-bg); color: var(--pill-fg)">80 ms</b> · found 11</span></sc-if>
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Grid size" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px"><sc-for list="{{gridSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="border: 0; border-radius: 4px; height: 18px; padding: 0 7px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{isManual}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: var(--muted)">Click the wave to cut · drag to move · double-click to delete</span></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<div role="group" aria-label="Chop method" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px">
+<sc-for list="{{chopSeg}}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<button type="button" aria-pressed="{{zxPressed}}" onClick="{{zxToggle}}" title="Move each cut to the nearest zero crossing, so slices start without a click" style="height: 24px; padding: 0 7px; border: 1px solid var(--line); border-radius: 6px; font-size: 11px; font-weight: 700; background: {{zxBg}}; color: {{zxFg}}">SNAP 0</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px">
+<span style="height: 22px; display: flex; align-items: center; gap: 8px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted)">PLAY MODE<span style="font-family: Barlow, sans-serif; font-style: normal; font-weight: 600; letter-spacing: 0">every <b style="padding: 0 5px; border-radius: 8px; background: var(--pill-bg); color: var(--pill-fg)">1/16</b></span></span>
+<div style="display: flex; align-items: center; gap: 6px">
+<div role="group" aria-label="Slice play mode" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px">
+<sc-for list="{{pmodeSeg}}" as="s" hint-placeholder-count="7"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 5px; font-size: 11px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<button type="button" aria-label="New order: shuffle the slice order again" onClick="{{reroll}}" title="New order: a fresh order for Random, Shuffle and Drunk. It reorders slices and changes no settings." style="width: 26px; height: 24px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: var(--pill-bg); color: var(--pill-fg)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8c1.1 1.6 2.3 2.6 4.3 2.6H21"></path><path d="M3 17h3.5c1.4 0 2.4-.5 3.3-1.4M14.2 8.4c.9-.9 1.9-1.4 3.3-1.4H21"></path><path d="M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; gap: 4px">
+<sc-for list="{{sliceKnobs}}" as="k" hint-placeholder-count="2"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px">
+<span style="height: 22px; display: flex; align-items: center; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted)">MIDI · C1 = PAD 1</span>
+<div role="group" aria-label="MIDI trigger mode" style="display: flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 6px">
+<sc-for list="{{trigSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px">
+<div role="tablist" aria-label="Pages" style="height: 30px; flex-shrink: 0; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid var(--line)">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 30px; padding: 0 14px; border: 0; border-bottom: 3px solid {{t.border}}; background: transparent; color: {{t.fg}}; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.08em">{{t.label}}</button></sc-for>
+<span style="margin-left: auto; align-self: center; font-size: 11.5px; color: var(--muted)">{{tabHint}}</span>
+</div>
+<sc-if value="{{tabTone}}" hint-placeholder-val="{{ true }}"><dc-import name="TonePage" hint-size="1230px,300px"></dc-import></sc-if>
+<sc-if value="{{tabReso}}" hint-placeholder-val="{{ false }}"><dc-import name="ResonatorPage" hint-size="1230px,300px"></dc-import></sc-if>
+<sc-if value="{{tabAtmo}}" hint-placeholder-val="{{ false }}"><dc-import name="AtmospherePage" hint-size="1230px,300px"></dc-import></sc-if>
+<sc-if value="{{tabLfo}}" hint-placeholder-val="{{ false }}"><dc-import name="LfoPage" hint-size="1230px,300px"></dc-import></sc-if>
+<sc-if value="{{tabDrift}}" hint-placeholder-val="{{ false }}"><dc-import name="DriftPage" hint-size="1230px,300px"></dc-import></sc-if>
+<sc-if value="{{tabMod}}" hint-placeholder-val="{{ false }}"><dc-import name="ModPage" hint-size="1230px,300px"></dc-import></sc-if>
+<sc-if value="{{tabScenes}}" hint-placeholder-val="{{ false }}"><dc-import name="ScenesPage" hint-size="1230px,300px"></dc-import></sc-if>
+</div>
+
+<footer style="height: 26px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: 12px; color: var(--muted)">
+<button type="button" aria-label="Settings" aria-expanded="{{setOpenAttr}}" onClick="{{setToggle}}" style="height: 20px; padding: 0 9px; display: flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 5px; font-size: 12px; font-weight: 700; background: {{setBg}}; color: {{setFg}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Settings</button>
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{statusText}}</span>
+<span style="font-size: 12px; font-weight: 600">{{footInfo}}</span>
+<span style="display: flex; align-items: center; gap: 5px; padding-right: 6px; font-size: 12px; font-weight: 600">MIDI {{midiLabel}}<span style="width: 7px; height: 7px; border-radius: 4px; background: var(--mod)"></span></span>
+</footer>
+<sc-if value="{{setOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 12px; bottom: 46px; z-index: 5">
+<dc-import name="SettingsPanel" vals="{{ setVals }}" on-pick="{{ setPick }}" on-close="{{ setClose }}" hint-size="760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{presetOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 372px; top: 64px; z-index: 6">
+<dc-import name="PresetBrowser" current="{{ presetIdx }}" on-pick="{{ presetPick }}" on-close="{{ presetClose }}" hint-size="640px,470px"></dc-import>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"skin":{"editor":"enum","options":["plum","tide","slate"],"default":"plum"},"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":1010}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      skin: null, scene: 'A', learn: false, os: '2', ramt: 'mid', fam: 'zplane', fpos: 1, lpos: 'pre', f2: 'out',
+      loop: 'overdub', rev: false, speed: '1', rsrc: 'input', sync: 'host', saveLoop: true,
+      lmode: 'slice', chop: 'regions', regions: '8', grid: '8', zx: true, pmode: 'random', trig: 'gate', tab: 'tone', roll: 0,
+      mode: null, buffer: '30', size: '100', tips: 'on', setOpen: false, presetOpen: false, preset: 0, freeze: false, note: '',
+      midiSrc: 'host', midiCh: 'omni', midiDev: 'all', split: 'c3', loopStore: 'project',
+      pw: { filter: true, reso: true, echo: true, amb: true }
+    };
+  }
+  seg(key, opts) {
+    return opts.map(([v, l, n]) => {
+      const on = this.state[key] === v;
+      return { label: l, aria: n || l, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg)' : 'transparent', fg: on ? 'var(--pill-fg)' : 'var(--muted)', pick: () => this.setState({ [key]: v }) };
+    });
+  }
+  act(on, hot) {
+    return { bg: on ? (hot ? 'var(--hot)' : 'var(--pill-bg)') : 'var(--raised)', fg: on ? (hot ? '#FFFFFF' : 'var(--pill-fg)') : 'var(--text)', pressed: on ? 'true' : 'false' };
+  }
+  pw(key) {
+    const on = this.state.pw[key];
+    return { pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? 'var(--b3)' : '#FFFFFF', dim: on ? 1 : 0.4,
+      toggle: () => this.setState({ pw: Object.assign({}, this.state.pw, { [key]: !on }) }) };
+  }
+  wave(x0, x1) {
+    const top = [], bot = [];
+    for (let x = x0; x <= x1; x += 3) {
+      const a = 4 + 32 * Math.abs(Math.sin(x * 0.045)) * (0.55 + 0.45 * Math.sin(x * 0.013 + 1)) * (0.82 + 0.18 * Math.sin(x * 0.31));
+      top.push(x + ',' + (46 - a).toFixed(1));
+      bot.unshift(x + ',' + (46 + a).toFixed(1));
+    }
+    return 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z';
+  }
+  renderVals() {
+    const st = this.state;
+    const skin = st.skin || this.props.skin || 'plum', mode = st.mode || this.props.mode || 'light';
+    const K = (label, v, display, size, extra) => Object.assign({ label, v, display, size }, extra || {});
+    const presets = ['Slow Tide', 'Glass Cathedral', 'Held Breath', 'Dorian Bells', 'Monk Choir', 'Mud Sub', 'Grit Engine', 'Reese Smear', 'Dust Archive', 'Wind Chimes', 'Chop Shop', 'Drunk Grid', 'Four Seasons', 'Feedback Edge', 'Max Load'];
+    const fz = st.freeze;
+    const mixRow = (l, aria, v) => ({ l, aria, v: v + '%', h: v + '%', now: v });
+    const scope = (ph, amp) => {
+      let d = '';
+      for (let x = 0; x <= 200; x += 2) {
+        const y = 22 - amp * (fz ? 0.75 : 1) * (0.6 * Math.sin(x * 0.11 + ph) + 0.4 * Math.sin(x * 0.037 + ph * 2));
+        d += (x ? ' L' : 'M') + x + ' ' + y.toFixed(1);
+      }
+      return d;
+    };
+    const famModels = { engine: 'Lowpass (original)', analog: 'OB-Xd 4-pole LP', zplane: 'Vowel Ah > Ee', air: 'Air Z · Acid LP' };
+    let chain = ['Resonator', 'Echo', 'Ambience'];
+    chain.splice(st.fpos - 1, 0, 'Filter 1');
+    const loopPart = st.f2 === 'loop' ? ['Looper', 'Filter 2'] : ['Looper'];
+    chain = st.lpos === 'pre' ? loopPart.concat(chain) : chain.concat(loopPart);
+    chain = ['In'].concat(st.f2 === 'in' ? ['Filter 2'] : [], chain, st.f2 === 'out' ? ['Filter 2'] : [], ['Out']);
+    const f2Next = { in: 'loop', loop: 'out', out: 'in' }, f2Name = { in: 'on the input', loop: 'on the looper', out: 'on the output' };
+    const badges = { rec: ['RECORDING', 'var(--hot)'], overdub: ['OVERDUB · LAYER 3', 'var(--hot)'], play: ['PLAYING', 'var(--b4)'], stop: ['STOPPED', 'var(--b2)'], empty: ['EMPTY', 'var(--b2)'] };
+    const b = badges[st.loop];
+    const chopN = { regions: parseInt(st.regions, 10), transient: 11, grid: parseInt(st.grid, 10), manual: 6 }[st.chop];
+    const n = Math.min(16, chopN);
+    const cuts = st.chop === 'transient' ? [0, 30, 66, 98, 140, 175, 210, 244, 282, 316, 350, 384] : st.chop === 'manual' ? [0, 52, 120, 190, 262, 310, 384] : Array.from({ length: n + 1 }, (_, i) => Math.round(384 * i / n));
+    const playX = 262;
+    let cur = 0;
+    for (let i = 0; i < cuts.length - 1; i++) if (playX >= cuts[i] && playX < cuts[i + 1]) cur = i;
+    const isSlice = st.lmode === 'slice';
+    const tabsDef = [['tone', 'TONE', 'Filter 2 (on the input, loop or output), EQ, drive and low end.'], ['reso', 'RESONATOR', 'Resonator model, and the key and scale every page shares.'], ['atmo', 'ATMOSPHERE', 'Shimmer, texture bed, ducking and stereo width.'], ['lfo', 'LFOS', 'Three LFOs with a shape editor, and the envelope follower.'], ['drift', 'DRIFT', 'Four slow, free-running LFOs at rates that never line up.'], ['mod', 'MODULATION', 'Every source, the mod matrix and the macros.'], ['scenes', 'SCENES', 'Four snapshots on an XY pad, and Journey to glide between them.']];
+    const tabNow = tabsDef.find((t) => t[0] === st.tab) || tabsDef[0];
+    const whiteOn = [0, 1, 2, 3, 4, 5, 6];
+    return {
+      skinClass: 'sk-' + skin + ' md-' + mode,
+      sceneSeg: this.seg('scene', [['A', 'A', 'Glide to scene A'], ['B', 'B', 'Glide to scene B'], ['C', 'C', 'Glide to scene C'], ['D', 'D', 'Glide to scene D']]),
+      presetName: presets[st.preset], presetIdx: st.preset, presetOpen: st.presetOpen, presetOpenAttr: st.presetOpen ? 'true' : 'false',
+      presetToggle: () => this.setState({ presetOpen: !st.presetOpen, setOpen: false }), presetClose: () => this.setState({ presetOpen: false }),
+      presetPick: (i) => this.setState({ preset: i, presetOpen: false }),
+      presetPrev: () => this.setState({ preset: (st.preset + presets.length - 1) % presets.length }),
+      presetNext: () => this.setState({ preset: (st.preset + 1) % presets.length }),
+      keyLabel: 'D Dorian', keyAria: 'Key and scale: D Dorian. Opens the Resonator tab to change it', keyPick: () => this.setState({ tab: 'reso' }),
+      footInfo: '48.0 kHz · OS ' + st.os + '× · Buffer ' + st.buffer + ' s · CPU 9%',
+      setOpen: st.setOpen, setOpenAttr: st.setOpen ? 'true' : 'false', setBg: st.setOpen ? 'var(--pill-bg)' : 'var(--raised)', setFg: st.setOpen ? 'var(--pill-fg)' : 'var(--text)',
+      setToggle: () => this.setState({ setOpen: !st.setOpen, presetOpen: false }), setClose: () => this.setState({ setOpen: false }),
+      setVals: { os: st.os, mode, skin, size: st.size, buffer: st.buffer, tips: st.tips, midiSrc: st.midiSrc, midiCh: st.midiCh, midiDev: st.midiDev, split: st.split, loopStore: st.loopStore },
+      midiLabel: (st.midiSrc === 'device' ? 'Device' : 'Host') + ' · ' + (st.midiCh === 'omni' ? 'Omni' : 'Ch ' + st.midiCh) + (st.split === 'none' ? ' · no split' : ' · split ' + st.split.toUpperCase()),
+      setPick: (k, v) => this.setState({ [k]: v }),
+      learnPressed: st.learn ? 'true' : 'false', learnBg: st.learn ? 'var(--midi)' : 'var(--raised)', learnFg: st.learn ? '#FFFFFF' : 'var(--text)',
+      learnPick: () => this.setState({ learn: !st.learn }),
+      ramtSeg: this.seg('ramt', [['low', 'LOW'], ['mid', 'MID'], ['high', 'HIGH']]),
+      chain: chain.map((l, i) => {
+        const movable = l === 'Filter 1' || l === 'Filter 2' || l === 'Looper';
+        return { label: l.toUpperCase(), arrow: i > 0, movable, disabled: !movable,
+          border: movable ? 'var(--pill-bg)' : 'var(--line)', bg: movable ? 'var(--pill-bg)' : 'var(--panel)', fg: movable ? 'var(--pill-fg)' : 'var(--muted)',
+          aria: l === 'Filter 1' ? 'Filter 1, engine position ' + st.fpos + ' of 4. Click to move' : l === 'Filter 2' ? 'Filter 2, ' + f2Name[st.f2] + '. Click to move' : l === 'Looper' ? 'Looper, ' + (st.lpos === 'pre' ? 'before' : 'after') + ' the effects. Click to move' : l,
+          pick: l === 'Filter 1' ? () => this.setState({ fpos: st.fpos % 4 + 1 }) : l === 'Filter 2' ? () => this.setState({ f2: f2Next[st.f2] }) : l === 'Looper' ? () => this.setState({ lpos: st.lpos === 'pre' ? 'post' : 'pre' }) : undefined };
+      }),
+      pwFilter: this.pw('filter'),
+      famSeg: this.seg('fam', [['engine', 'ENG'], ['analog', 'ANALOG'], ['zplane', 'Z-PLANE'], ['air', 'AIR']]),
+      famModel: famModels[st.fam],
+      filterKnobs: [
+        K('Cutoff', 0.62, '1.18 kHz', 'l', { mod: 0.35, dir: 'up', badge: 2, lock: true }),
+        K('Resonance', 0.35, '35%', 'm'),
+        st.fam === 'engine' ? K('Mode', 0.33, 'LP > BP', 'm', { mod: 0.3, dir: 'both' }) : K('Morph', 0.4, '40%', 'm', { mod: 0.3, dir: 'both' })
+      ],
+      filterLevel: mixRow('Level', 'Filter level, the module’s filter VCA slider', 100),
+      fposSeg: this.seg('fpos', [[1, 'I', 'Position I: start of the chain'], [2, 'II', 'Position II: between resonator and echo'], [3, 'III', 'Position III: between echo and ambience'], [4, 'IV', 'Position IV: end of the chain']]),
+      fxCards: [
+        { title: 'RESONATOR', band: 'var(--b2)', badge: 'D DORIAN', diceLabel: 'Randomize resonator', powerLabel: 'Resonator on', pw: this.pw('reso'),
+          big: K('Tune', 0.5, 'D3 · deg 1', 'l', { mod: 0.25, dir: 'up' }), small: [K('Feedback', 0.4, '40%', 's'), K('Dissonance', 0.1, '10%', 's')], mix: mixRow('Mix', 'Resonator dry/wet', 30) },
+        { title: 'ECHO', band: 'var(--b3)', badge: fz ? 'HELD' : 'SYNC 1/8', diceLabel: 'Randomize echo', powerLabel: 'Echo on', pw: this.pw('echo'),
+          big: K('Density', 0.45, '1/8', 'l', { mod: 0.15, dir: 'down' }), small: [K('Repeats', 0.4, fz ? 'Hold' : '40%', 's', { mod: 0.4, dir: 'up' }), K('Echo filter', 0.5, 'Off', 's')], mix: mixRow('Mix', 'Echo dry/wet', 35) },
+        { title: 'AMBIENCE', band: 'var(--b4)', badge: fz ? 'HELD' : 'SHIMMER', diceLabel: 'Randomize ambience', powerLabel: 'Ambience on', pw: this.pw('amb'),
+          big: K('Spacetime', 0.8, 'Fwd 80%', 'l', { mod: 0.2, dir: 'both', lock: true }), small: [K('Decay', 0.55, fz ? 'Hold' : '55%', 's', { mod: 0.5, dir: 'up' }), K('Auto-pan', 0.5, '50%', 's')], mix: mixRow('Mix', 'Ambience dry/wet', 40) }
+      ],
+      limDot: 'rgba(255,255,255,0.35)',
+      scopeL: scope(0.4, 15), scopeR: scope(1.3, 13),
+      meters: [{ h: '64%', peak: '76%' }, { h: '60%', peak: '72%' }], meterAria: 'Output level: left −9 dB, right −10 dB',
+      outMix: K('Dry/wet', 1, '100%', 's'), outLevel: K('Output', 0.7, '−1.5 dB', 's'),
+      frzPressed: fz ? 'true' : 'false', frzBg: fz ? 'var(--hot)' : 'var(--raised)', frzFg: fz ? '#FFFFFF' : 'var(--text)', frzBorder: fz ? 'var(--hot)' : 'var(--line)',
+      frzToggle: () => this.setState({ freeze: !fz, note: '' }),
+      killTails: () => this.setState({ freeze: false, note: 'Tails cleared: echo, ambience and resonator are empty, and Freeze is off.' }),
+      killFb: () => this.setState({ note: 'Feedback dropped to zero and is easing back over one second.' }),
+      badgeText: b[0] + (st.rev ? ' · REV' : ''), badgeColor: b[1],
+      lmodeSeg: [['loop', 'LOOP'], ['slice', 'SLICE']].map(([v, l]) => ({ label: l, pressed: st.lmode === v ? 'true' : 'false', bg: st.lmode === v ? '#FFFFFF' : 'transparent', fg: st.lmode === v ? 'var(--b4)' : '#FFFFFF', pick: () => this.setState({ lmode: v }) })),
+      saveLoop: st.saveLoop, saveToggle: () => this.setState({ saveLoop: !st.saveLoop }),
+      hasLoop: st.loop !== 'empty', noLoop: st.loop === 'empty', isSlice,
+      wavePlayed: this.wave(0, playX - (playX % 3)), waveRest: this.wave(playX - (playX % 3), 384),
+      waveAria: 'Loop waveform: 6.4 of 10 seconds recorded' + (isSlice ? ', ' + n + ' slices, slice ' + (cur + 1) + ' playing' : ''),
+      playX,
+      sliceOp: isSlice ? 1 : 0,
+      sliceHiX: cuts[cur], sliceHiW: cuts[cur + 1] - cuts[cur],
+      sliceLines: cuts.slice(1, -1).map((x) => 'M' + x + ' 0V92').join(''),
+      sliceTags: cuts.slice(0, -1).map((x, i) => ({ n: String(i + 1), x: (x / 600 * 100 + 0.4).toFixed(2) + '%', bg: i === cur ? 'var(--pill-bg)' : 'var(--panel)', fg: i === cur ? 'var(--pill-fg)' : 'var(--muted)' })),
+      tRec: this.act(st.loop === 'rec', true), tPlay: this.act(st.loop === 'play'), tOd: this.act(st.loop === 'overdub', true), tRev: this.act(st.rev),
+      recPick: () => this.setState({ loop: 'rec' }),
+      playPick: () => this.setState({ loop: st.loop === 'play' ? 'stop' : 'play' }),
+      odPick: () => this.setState({ loop: st.loop === 'empty' ? 'rec' : 'overdub' }),
+      clearPick: () => this.setState({ loop: 'empty' }),
+      revPick: () => this.setState({ rev: !st.rev }),
+      speedSeg: this.seg('speed', [['half', '½×'], ['1', '1×'], ['2', '2×']]),
+      loopOpts: [
+        { label: 'Record', seg: this.seg('rsrc', [['input', 'INPUT'], ['post', 'POST-FX']]) },
+        { label: 'Chain', seg: this.seg('lpos', [['pre', 'PRE-FX'], ['post', 'POST-FX']]) }
+      ],
+      loopKnobs: [K('Length', 0.64, '6.40 s', 's'), K('Feedback', 0.85, '85%', 's'), K('Level', 0.75, '75%', 's')],
+      sliceCtlOp: isSlice ? 1 : 0.4,
+      pmodeSeg: this.seg('pmode', [['fwd', 'FWD', 'Forward'], ['rev', 'REV', 'Backward'], ['ping', 'PING', 'Forward then back'], ['random', 'RAND', 'Any slice, repeats allowed'], ['shuffle', 'SHUF', 'Every slice once, in a new order each pass'], ['drunk', 'DRUNK', 'Steps one slice either way at random'], ['midi', 'MIDI', 'Only MIDI notes play slices']]),
+      sliceKnobs: [K('Chance', 0.8, '80%', 's'), K('Fade', 0.15, '4 ms', 's')],
+      chopSeg: this.seg('chop', [['regions', 'REGIONS', 'Equal regions'], ['transient', 'TRANSIENT', 'Cut where hits start'], ['grid', 'GRID', 'Cut on the beat grid'], ['manual', 'MANUAL', 'Place cuts by hand']]),
+      isRegions: st.chop === 'regions', isTransient: st.chop === 'transient', isGrid: st.chop === 'grid', isManual: st.chop === 'manual',
+      regionsSeg: this.seg('regions', [['2', '2'], ['4', '4'], ['8', '8'], ['12', '12'], ['16', '16']]),
+      gridSeg: this.seg('grid', [['4', '1/4'], ['8', '1/8'], ['16', '1/16']]),
+      zxBg: st.zx ? 'var(--pill-bg)' : 'transparent', zxFg: st.zx ? 'var(--pill-fg)' : 'var(--muted)', zxPressed: st.zx ? 'true' : 'false', zxToggle: () => this.setState({ zx: !st.zx }),
+      reroll: () => this.setState({ roll: st.roll + 1 }),
+      sliceCount: n + (n === 16 && chopN > 16 ? ' (max)' : ''),
+      pads: [13, 9, 5, 1].reduce((acc, r) => acc.concat([r, r + 1, r + 2, r + 3]), []).map((p) => {
+        const names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+        const note = names[(p - 1) % 12] + (1 + Math.floor((p - 1) / 12));
+        const used = p <= n, playing = p - 1 === cur;
+        return { n: String(p), note, aria: 'Pad ' + p + ', note ' + note + (used ? (playing ? ', playing' : '') : ', empty'),
+          bg: playing ? 'var(--pill-bg)' : used ? 'var(--raised)' : 'transparent', fg: playing ? 'var(--pill-fg)' : used ? 'var(--text)' : 'var(--muted)', border: used ? 'solid' : 'dashed', op: used ? 1 : 0.55 };
+      }),
+      trigSeg: this.seg('trig', [['oneshot', 'ONE-SHOT', 'Plays the whole slice'], ['gate', 'GATE', 'Plays while the key is held'], ['loopk', 'LOOP', 'Loops the slice while held']]),
+      tabs: tabsDef.map(([v, l]) => ({ label: l, sel: st.tab === v ? 'true' : 'false', border: st.tab === v ? 'var(--accent)' : 'transparent', fg: st.tab === v ? 'var(--text)' : 'var(--muted)', pick: () => this.setState({ tab: v }) })),
+      tabHint: tabNow[2],
+      tabTone: st.tab === 'tone', tabReso: st.tab === 'reso', tabAtmo: st.tab === 'atmo', tabLfo: st.tab === 'lfo', tabDrift: st.tab === 'drift', tabMod: st.tab === 'mod', tabScenes: st.tab === 'scenes',
+      statusText: st.note ? st.note : fz ? 'FREEZE is on: Echo and Ambience hold what they have, and new input goes past them. The looper keeps playing.' : st.chop === 'manual' && isSlice ? 'Manual chop: click the waveform to add a cut, drag a cut to move it, double-click to delete it. Up to 16 slices.' : st.learn ? 'MIDI learn is on: click a control, then move a knob or fader on your controller.' : 'Cutoff · 1.18 kHz · modulated by LFO 1 (+35%) and Drift 3 (±10%). Locked from Randomize. Right-click to see or add modulation.'
+    };
+  }
+}
+</script>
+</body>
+</html>

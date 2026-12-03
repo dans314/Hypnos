@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Preset browser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="dialog" aria-label="Preset browser" style="width: 640px; height: 470px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(20, 16, 30, 0.35); font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+<div style="height: 30px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--b3, #36213E); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">PRESETS</h3>
+<span style="font-size: 11.5px; opacity: 0.9">15 test presets · each one checks something specific</span>
+<button type="button" aria-label="Close the preset browser" onClick="{{close}}" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="height: 38px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line, #C2CFD9)">
+<label style="flex: 1; height: 26px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--line, #C2CFD9); border-radius: 6px; background: var(--raised, #E7EEF3); color: var(--muted, #4D5A6A)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="text" aria-label="Search presets" placeholder="Search names and what they check" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text, #221A2D); font-family: Barlow, sans-serif; font-size: 12.5px"></label>
+<span style="font-size: 11.5px; color: var(--muted, #4D5A6A)">Folder: <b style="color: var(--text, #221A2D)">Presets/Tests</b></span>
+<button type="button" aria-label="Show the Tests preset folder in Finder" title="Show in Finder" style="width: 26px; height: 24px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line, #C2CFD9); border-radius: 5px; background: var(--panel, #F5F9FB); color: var(--text, #221A2D)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
+</div>
+<div style="flex: 1; min-height: 0; display: flex">
+<div role="group" aria-label="Preset types" style="width: 124px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 8px; border-right: 1px solid var(--line, #C2CFD9)">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 26px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 0; border-radius: 5px; text-align: left; font-size: 12px; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{c.dot}}"></span><span style="flex: 1">{{c.label}}</span><span style="font-weight: 600; opacity: 0.8">{{c.count}}</span></button></sc-for>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="height: 22px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 11.5px; font-style: italic; font-weight: 700; letter-spacing: 0.06em; color: var(--muted, #4D5A6A)"><span style="width: 18px">#</span><span style="width: 112px">NAME</span><span style="width: 62px">TYPE</span><span style="flex: 1">CHECKS</span></div>
+<div style="flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; padding: 0 4px 4px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="15"><button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" aria-label="{{r.aria}}" style="height: 20px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 6px; border: 0; border-radius: 4px; text-align: left; font-size: 12px; background: {{r.bg}}; color: {{r.fg}}"><span style="width: 18px; font-weight: 600; opacity: 0.75; font-variant-numeric: tabular-nums">{{r.n}}</span><span style="width: 112px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="width: 62px; display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{r.dot}}"></span>{{r.type}}</span><span style="flex: 1; min-width: 0; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.85">{{r.checks}}</span></button></sc-for>
+</div>
+</div>
+</div>
+<div style="height: 56px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 12px; border-top: 1px solid var(--line, #C2CFD9); background: var(--raised, #E7EEF3); font-size: 11.5px; line-height: 1.3">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b>Feed it:</b> {{feed}}</span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b>Listen for:</b> {{listen}}</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":null},"onPick":{"editor":null},"onClose":{"editor":null},"$preview":{"width":640,"height":470}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 'all', cur: 0 };
+  }
+  renderVals() {
+    const st = this.state;
+    const cur = typeof this.props.current === 'number' ? this.props.current : st.cur;
+    const dots = { Pad: 'var(--d1, #1F6E79)', Drone: 'var(--d2, #3D7F9C)', Bass: 'var(--b3, #36213E)', Texture: 'var(--d3, #63768D)', Rhythm: 'var(--d4, #554971)', Perform: 'var(--mod, #2B7D88)', Stress: 'var(--hot, #C2453B)' };
+    const P = [
+      ['Slow Tide', 'Pad', 'Original resonator, Drift, Z-Plane filter', 'a held synth chord or guitar', 'slow movement with no steps or zipper noise'],
+      ['Glass Cathedral', 'Pad', 'Shimmer, width, Air filter', 'a held chord', 'the tail climbs an octave and stays in tune; Hear in mono keeps it full'],
+      ['Held Breath', 'Drone', 'Freeze, Kill tails, texture, original filter', 'play, press Freeze, keep playing', 'the held sound does not grow over a minute; Kill tails stops it without a click'],
+      ['Dorian Bells', 'Drone', 'Modal resonator, shared key', 'drums or any noisy sound', 'every ring is a D Dorian note; change Key and the ring follows'],
+      ['Monk Choir', 'Drone', 'Resonator from MIDI, key split, velocity', 'audio plus MIDI chords from C3 up', 'chords set the ring; notes below C3 play pads and leave the pitch alone'],
+      ['Mud Sub', 'Bass', 'Low end, Warm drive, Analog filter', 'a sub bass or an 808', 'lows stay tight and centred; nothing is lost when summed to mono'],
+      ['Grit Engine', 'Bass', 'Fold drive, original comb mode, 4× oversampling', 'a saw bass', 'no whistling aliasing at 4×; switch to 1× and compare'],
+      ['Reese Smear', 'Bass', 'Filter spread, stepped Drift, Filter 2 on input, String', 'a mono bass line', 'wide movement on top, a solid mono bottom'],
+      ['Dust Archive', 'Texture', 'Sound-on-sound, Filter 2 on loop, Crackle, Crush', 'short phrases; overdub four layers', 'older layers fade and darken; Undo last layer removes only the newest'],
+      ['Wind Chimes', 'Texture', 'Texture with no input, Comb resonator, sidechain duck', 'nothing at first, then a kick on the sidechain', 'it plays with no input and dips on each kick'],
+      ['Chop Shop', 'Rhythm', 'Transient chop, Shuffle, New order, pads', 'a drum loop, then MIDI on C1–D#2', 'no clicks at slice edges; each pad plays its own slice'],
+      ['Drunk Grid', 'Rhythm', 'Grid chop, Drunk, tempo sync, drawn LFO shape', 'a drum loop; change the host tempo mid-way', 'it stays on the beat; LFO 3 restarts on each slice'],
+      ['Four Seasons', 'Perform', 'Scenes A–D, Journey, locks', 'a held chord for 16 bars', 'a smooth glide through all four scenes; locked Cutoff never moves'],
+      ['Feedback Edge', 'Stress', 'Safety limiter, Kill feedback', 'one short hit, with monitors turned down', 'never above −0.3 dBFS and LIMIT lights; Kill feedback calms it within a second'],
+      ['Max Load', 'Stress', 'Worst-case CPU, silence, save and reopen', 'audio, then stop; then save, close and reopen', 'CPU steady and low in silence; everything comes back after reopening']
+    ];
+    const types = ['Pad', 'Drone', 'Bass', 'Texture', 'Rhythm', 'Perform', 'Stress'];
+    const pick = (i) => { if (this.props.onPick) this.props.onPick(i); else this.setState({ cur: i }); };
+    const shown = P.map((p, i) => [p, i]).filter(([p]) => st.cat === 'all' || p[1] === st.cat);
+    const now = P[cur] || P[0];
+    return {
+      close: () => { if (this.props.onClose) this.props.onClose(); },
+      cats: [['all', 'All', 'var(--text, #221A2D)', P.length]].concat(types.map((t) => [t, t, dots[t], P.filter((p) => p[1] === t).length])).map(([v, l, dot, count]) => {
+        const on = st.cat === v;
+        return { label: l, dot, count: String(count), pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--text, #221A2D)', pick: () => this.setState({ cat: v }) };
+      }),
+      rows: shown.map(([p, i]) => {
+        const on = i === cur;
+        return { n: String(i + 1), name: p[0], type: p[1], dot: dots[p[1]], checks: p[2], aria: p[0] + ', ' + p[1] + '. Checks ' + p[2], pressed: on ? 'true' : 'false',
+          bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--text, #221A2D)', pick: () => pick(i) };
+      }),
+      feed: now[3], listen: now[4]
+    };
+  }
+}
+</script>
+</body>
+</html>

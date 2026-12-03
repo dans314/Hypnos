@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knob with mod ring</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div title="{{tip}}" style="width: {{w}}px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+<div style="position: relative; width: {{S}}px; height: {{S}}px">
+<svg width="{{S}}" height="{{S}}" viewBox="{{vb}}" role="img" aria-label="{{aria}}">
+<circle cx="{{c}}" cy="{{c}}" r="{{r}}" fill="none" stroke-width="{{sw}}" stroke-linecap="round" stroke-dasharray="{{trackDash}}" transform="{{rot}}" style="stroke: var(--track, #D0DCE4)"></circle>
+<circle cx="{{c}}" cy="{{c}}" r="{{r}}" fill="none" stroke-width="{{sw}}" stroke-linecap="round" stroke-dasharray="{{valDash}}" transform="{{rot}}" style="stroke: var(--value, #36213E)"></circle>
+<circle cx="{{c}}" cy="{{c}}" r="{{r2}}" fill="none" stroke-width="{{msw}}" stroke-linecap="round" stroke-dasharray="{{modDash}}" stroke-dashoffset="{{modOff}}" transform="{{rot}}" opacity="{{modOp}}" style="stroke: var(--mod, #2B7D88)"></circle>
+<circle cx="{{c}}" cy="{{c}}" r="{{rb}}" stroke-width="1" style="fill: var(--knob, #FFFFFF); stroke: var(--line, #C2CFD9)"></circle>
+<line x1="{{c}}" y1="{{c}}" x2="{{px}}" y2="{{py}}" stroke-width="{{psw}}" stroke-linecap="round" style="stroke: var(--ptr, #36213E)"></line>
+<circle cx="{{hx}}" cy="{{hy}}" r="{{hr}}" opacity="{{handleOp}}" stroke-width="2" style="fill: var(--mod, #2B7D88); stroke: var(--panel, #F5F9FB)"></circle>
+</svg>
+<span aria-hidden="true" style="position: absolute; top: -3px; left: -6px; opacity: {{lockOp}}; color: var(--muted, #4D5A6A)"><svg width="10" height="11" viewBox="0 0 10 11" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="8" height="5.5" rx="1" fill="currentColor"></rect><path d="M2.8 5V3.4a2.2 2.2 0 0 1 4.4 0V5"></path></svg></span>
+<span aria-hidden="true" style="position: absolute; top: -4px; right: -7px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700; background: var(--mod, #2B7D88); color: var(--on-mod, #FFFFFF); opacity: {{badgeOp}}">{{badge}}</span>
+</div>
+<div style="font-size: {{labelSize}}; font-style: italic; font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--muted, #4D5A6A)">{{label}}</div>
+<div style="padding: 1px 7px; border-radius: 9px; font-size: {{pillSize}}; font-weight: 700; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; background: var(--pill-bg, #36213E); color: var(--pill-fg, #FFFFFF)">{{display}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"k":{"editor":null},"$preview":{"width":88,"height":114}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = this.props.k || { label: 'Cutoff', v: 0.62, display: '1.18 kHz', size: 'l', mod: 0.2, dir: 'both', lock: true, badge: 2 };
+    const G = {
+      s: { S: 40, w: 58, r: 13, r2: 17.5, rb: 9, sw: 3.5, msw: 2.5, psw: 2, lab: '11.5px', pill: '11px' },
+      m: { S: 52, w: 68, r: 18.5, r2: 23.5, rb: 13, sw: 3.5, msw: 2.5, psw: 2, lab: '12px', pill: '11.5px' },
+      l: { S: 72, w: 88, r: 27, r2: 33, rb: 20, sw: 4.5, msw: 3, psw: 2.5, lab: '13px', pill: '12.5px' },
+      xl: { S: 132, w: 150, r: 50, r2: 60, rb: 38, sw: 7, msw: 5, psw: 3.5, lab: '15px', pill: '15px' }
+    };
+    const g = G[k.size] || G.m;
+    const c = g.S / 2;
+    const C = 2 * Math.PI * g.r, C2 = 2 * Math.PI * g.r2, A = 0.75 * C, A2 = 0.75 * C2;
+    const v = Math.max(0, Math.min(1, k.v == null ? 0.5 : k.v));
+    const m = Math.abs(k.mod || 0), dir = k.dir || 'up';
+    let s0 = v, s1 = v;
+    if (dir === 'up') s1 = Math.min(1, v + m);
+    else if (dir === 'down') s0 = Math.max(0, v - m);
+    else { s0 = Math.max(0, v - m); s1 = Math.min(1, v + m); }
+    const end = dir === 'down' ? s0 : s1;
+    const at = (f, rad) => { const a = (135 + f * 270) * Math.PI / 180; return [c + rad * Math.cos(a), c + rad * Math.sin(a)]; };
+    const p = at(v, g.rb - 2), h = at(end, g.r2);
+    const sign = dir === 'up' ? '+' : dir === 'down' ? '−' : '±';
+    return {
+      S: g.S, w: g.w, c, r: g.r, r2: g.r2, rb: g.rb, sw: g.sw, msw: g.msw, psw: g.psw,
+      vb: '0 0 ' + g.S + ' ' + g.S,
+      rot: 'rotate(135 ' + c + ' ' + c + ')',
+      trackDash: A.toFixed(2) + ' ' + C.toFixed(2),
+      valDash: (v * A).toFixed(2) + ' ' + C.toFixed(2),
+      modDash: ((s1 - s0) * A2).toFixed(2) + ' ' + C2.toFixed(2),
+      modOff: (-s0 * A2).toFixed(2),
+      modOp: m ? 1 : 0,
+      px: p[0].toFixed(2), py: p[1].toFixed(2),
+      hx: h[0].toFixed(2), hy: h[1].toFixed(2), hr: k.size === 'xl' ? 7 : 3, handleOp: m && (k.size === 'xl' || k.handle) ? 1 : 0,
+      lockOp: k.lock ? 1 : 0,
+      badge: k.badge || '', badgeOp: k.badge ? 1 : 0,
+      label: k.label, display: k.display,
+      labelSize: g.lab, pillSize: g.pill,
+      aria: k.label + ': ' + k.display + (m ? ', modulated ' + sign + Math.round(m * 100) + '%' : '') + (k.lock ? ', locked from randomize' : ''),
+      tip: k.label + '. Drag to change, double-click to reset, right-click to see and assign modulation.'
+    };
+  }
+}
+</script>
+</body>
+</html>

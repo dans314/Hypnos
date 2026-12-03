@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tone page: filter, EQ and drive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1230px; height: 300px; display: flex; gap: 10px; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+
+<section aria-label="Filter 2" style="width: 400px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b1, #554971); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">FILTER 2</h3>
+<span style="font-size: 11.5px; opacity: 0.9">on the input, loop or output</span>
+<button type="button" aria-label="Randomize Filter 2" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px">
+<div style="display: flex; gap: 8px; align-items: center">
+<div role="group" aria-label="Filter family" style="display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{famSeg}}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 8px; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<button type="button" aria-label="Choose filter model" style="flex: 1; min-width: 0; height: 24px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; background: var(--raised, #E7EEF3); border: 1px solid var(--line, #C2CFD9); border-radius: 6px; color: var(--text, #221A2D); font-size: 12.5px; font-weight: 600"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{model}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 10px; min-height: 0">
+<svg width="122" height="100%" viewBox="0 0 170 120" preserveAspectRatio="none" role="img" aria-label="Filter 2 response curve" style="flex-shrink: 0; background: var(--graph, #EBF3F7); border: 1px solid var(--line, #C2CFD9); border-radius: 6px">
+<path d="M0 40H170M0 80H170M42 0V120M85 0V120M128 0V120" fill="none" stroke-width="0.6" style="stroke: var(--line, #C2CFD9)"></path>
+<path d="{{curveFill}}" style="fill: var(--b1, #554971); opacity: 0.18"></path>
+<path d="{{curve}}" fill="none" stroke-width="2" stroke-linejoin="round" style="stroke: var(--b1, #554971)"></path>
+</svg>
+<div style="flex: 1; display: flex; justify-content: space-between; align-items: center">
+<sc-for list="{{filterKnobs}}" as="k" hint-placeholder-count="4"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">PLACE</span>
+<div role="group" aria-label="Where Filter 2 sits" style="display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{placeSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 10px; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<span style="margin-left: auto; font-size: 11.5px; color: var(--muted, #4D5A6A)">Filter 1 is in the engine</span>
+</div>
+</div>
+</section>
+
+<section aria-label="EQ" style="width: 440px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b2, #63768D); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">EQ</h3>
+<span style="font-size: 11.5px; opacity: 0.9">Cuts, shelves and a bell</span>
+<button type="button" aria-label="EQ on" aria-pressed="true" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: #FFFFFF; color: var(--b2, #63768D); font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>On</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px">
+<div style="position: relative; height: 104px; flex-shrink: 0; background: var(--graph, #EBF3F7); border: 1px solid var(--line, #C2CFD9); border-radius: 6px; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 480 104" preserveAspectRatio="none" role="img" aria-label="EQ curve: low cut 40 Hz, low shelf +2 dB, mid bell −3.5 dB at 850 Hz, high shelf +1.5 dB, high cut 14 kHz" style="position: absolute; inset: 0">
+<path d="M0 52H480M80 0V104M160 0V104M240 0V104M320 0V104M400 0V104" fill="none" stroke-width="0.6" style="stroke: var(--line, #C2CFD9)"></path>
+<path d="{{eqFill}}" style="fill: var(--b2, #63768D); opacity: 0.16"></path>
+<path d="{{eq}}" fill="none" stroke-width="2" stroke-linejoin="round" style="stroke: var(--b2, #63768D)"></path>
+</svg>
+<sc-for list="{{eqNodes}}" as="n" hint-placeholder-count="5"><span title="{{n.n}}" style="position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; left: {{n.x}}; top: {{n.y}}; background: var(--pill-bg, #36213E); color: var(--pill-fg, #FFFFFF)">{{n.l}}</span></sc-for>
+<span style="position: absolute; left: 6px; bottom: 3px; font-size: 10.5px; color: var(--muted, #4D5A6A)">20 Hz</span><span style="position: absolute; right: 6px; bottom: 3px; font-size: 10.5px; color: var(--muted, #4D5A6A)">20 kHz</span>
+</div>
+<div style="display: flex; justify-content: space-between">
+<sc-for list="{{eqKnobs}}" as="k" hint-placeholder-count="7"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">PLACE</span>
+<div role="group" aria-label="Where the EQ sits" style="display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{eqPlaceSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="border: 0; border-radius: 4px; height: 20px; padding: 0 10px; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="Low cut slope" style="margin-left: auto; display: flex; align-items: center; gap: 2px; padding: 2px 2px 2px 7px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<span style="font-size: 11px; font-weight: 600; color: var(--muted, #4D5A6A); margin-right: 3px">Cut slope</span>
+<sc-for list="{{slopeSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="border: 0; border-radius: 4px; height: 18px; padding: 0 6px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Drive" style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b3, #36213E); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">DRIVE</h3>
+<button type="button" aria-label="Randomize drive" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 10px">
+<div role="group" aria-label="Drive type" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{driveSeg}}" as="s" hint-placeholder-count="7"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="height: 22px; padding: 0; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<div style="font-size: 11.5px; line-height: 1.35; font-style: italic; color: var(--muted, #4D5A6A)">{{driveNote}}</div>
+<div style="display: flex; justify-content: space-between">
+<sc-for list="{{driveKnobs}}" as="k" hint-placeholder-count="3"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+<div role="group" aria-label="Drive order" style="margin-top: auto; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{orderSeg}}" as="s" hint-placeholder-count="2"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Low end" style="width: 150px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b4, #2E6E79); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">LOW END</h3>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px 10px">
+<sc-for list="{{lowKnobs}}" as="k" hint-placeholder-count="2"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+<span style="font-size: 11.5px; line-height: 1.35; text-align: center; color: var(--muted, #4D5A6A)">Lows below Keep dry skip the effects. Lows below Mono are centred.</span>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1230,"height":300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fam: 'air', place: 'out', eqPlace: 'in', slope: '24', drive: 0, order: 'pre' };
+  }
+  seg(key, opts) {
+    return opts.map(([v, l, n]) => {
+      const on = this.state[key] === v;
+      return { label: l, aria: n || l, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', pick: () => this.setState({ [key]: v }) };
+    });
+  }
+  toggles(key, opts) {
+    const cur = this.state[key];
+    return opts.map(([v, l, tip]) => {
+      const on = !!cur[v];
+      return { label: l, tip: tip || l, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', dot: on ? 'currentColor' : 'transparent',
+        pick: () => this.setState({ [key]: Object.assign({}, cur, { [v]: !on }) }) };
+    });
+  }
+  renderVals() {
+    const st = this.state;
+    const K = (label, v, display, size, extra) => Object.assign({ label, v, display, size }, extra || {});
+    const models = { engine: 'Engine · the original filter', analog: 'OB-Xd 4-pole · Lowpass 24 dB', zplane: 'Z-Plane · Vowel Ah > Ee', air: 'Air Z-Series · Acid Lowpass' };
+    let curve = '', fill = '';
+    for (let x = 0; x <= 170; x += 2) {
+      const f = x / 170, fc = 0.55, q = st.fam === 'zplane' ? 1 : 0.6;
+      let y = 70 - 55 * Math.exp(-Math.pow((f - fc) / 0.07, 2)) * q - (st.fam === 'zplane' ? 30 * Math.exp(-Math.pow((f - 0.25) / 0.05, 2)) : 0);
+      y += f > fc ? (f - fc) * 160 : 0;
+      y = Math.max(6, Math.min(116, y - 20));
+      curve += (x ? ' L' : 'M') + x + ' ' + y.toFixed(1);
+    }
+    fill = curve + ' L170 120 L0 120 Z';
+    const db = (f) => {
+      const lc = 1 / (1 + Math.pow(0.07 / Math.max(f, 0.001), 4)), hc = 1 / (1 + Math.pow(Math.max(f, 0.001) / 0.86, 6));
+      const g = 2 / (1 + Math.exp(-(0.25 - f) * 30)) * 2 / 2 - 3.5 * Math.exp(-Math.pow((f - 0.5) / 0.07, 2)) + 1.5 / (1 + Math.exp(-(f - 0.78) * 30));
+      return 20 * Math.log10(Math.max(lc * hc, 0.0001)) + g;
+    };
+    let eq = '';
+    for (let x = 0; x <= 480; x += 3) { const y = 52 - db(x / 480) * 3.2; eq += (x ? ' L' : 'M') + x + ' ' + Math.max(2, Math.min(102, y)).toFixed(1); }
+    const node = (l, n, f, gdb) => ({ l, n, x: (f * 100).toFixed(1) + '%', y: ((52 - gdb * 3.2) / 104 * 100).toFixed(1) + '%' });
+    const drives = [['Warm', 'Soft, tape-like rounding that thickens without fizz.'], ['Push', 'Firmer clip with more body; adds weight to pads.'], ['Bite', 'Brighter, edgier clip that cuts through.'], ['Fuzz', 'Square-ish and woolly; turns drones into buzz.'], ['Fold', 'Wavefolding: tones fold back into new harmonics.'], ['Rectify', 'Flips the lower half up; octave-up shimmer.'], ['Crush', 'Bit and rate reduction for grit and aliasing.']];
+    return {
+      famSeg: this.seg('fam', [['engine', 'ENGINE'], ['analog', 'ANALOG'], ['zplane', 'Z-PLANE'], ['air', 'AIR']]),
+      model: models[st.fam],
+      curve, curveFill: fill,
+      filterKnobs: [K('Cutoff', 0.7, '3.40 kHz', 's', { mod: 0.2, dir: 'down' }), K('Resonance', 0.3, '30%', 's'), st.fam === 'engine' ? K('Mode', 0.33, 'LP > BP', 's') : K('Morph', 0.4, '40%', 's', { mod: 0.3, dir: 'both' }), K('Spread', 0.5, 'L/R 0 st', 's')],
+      placeSeg: this.seg('place', [['in', 'IN', 'Before everything, on what comes in'], ['loop', 'LOOP', 'On the looper’s playback only'], ['out', 'OUT', 'After everything, just before the output']]),
+      eq, eqFill: eq + ' L480 104 L0 104 Z',
+      eqNodes: [node('LC', 'Low cut 40 Hz', 0.07, -3), node('L', 'Low shelf +2 dB', 0.2, 2), node('M', 'Mid bell −3.5 dB at 850 Hz', 0.5, -3.5), node('H', 'High shelf +1.5 dB', 0.8, 1.5), node('HC', 'High cut 14 kHz', 0.88, -3)],
+      eqKnobs: [K('Low cut', 0.15, '40 Hz', 's'), K('Low', 0.6, '+2.0 dB', 's'), K('Mid freq', 0.5, '850 Hz', 's'), K('Mid gain', 0.38, '−3.5 dB', 's'), K('Mid Q', 0.35, '0.90', 's'), K('High', 0.56, '+1.5 dB', 's'), K('High cut', 0.86, '14 kHz', 's')],
+      eqPlaceSeg: this.seg('eqPlace', [['in', 'IN', 'Shape what comes in, before the engine'], ['loop', 'LOOP', 'On the looper’s playback only'], ['out', 'OUT', 'Shape the final sound']]),
+      slopeSeg: this.seg('slope', [['12', '12'], ['24', '24'], ['48', '48 dB']]),
+      driveSeg: drives.map(([n], i) => { const on = st.drive === i; return { label: n.toUpperCase(), pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'var(--raised, #E7EEF3)', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--text, #221A2D)', pick: () => this.setState({ drive: i }) }; }),
+      driveNote: drives[st.drive][0] + ': ' + drives[st.drive][1],
+      driveKnobs: [K('Drive', 0.35, '35%', 's'), K('Tone', 0.5, '0', 's'), K('Mix', 0.8, '80%', 's')],
+      orderSeg: this.seg('order', [['pre', 'PRE FILTER 2'], ['post', 'POST FILTER 2']]),
+      lowKnobs: [K('Keep dry', 0.35, '120 Hz', 's'), K('Mono below', 0.3, '90 Hz', 's')]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="dialog" aria-label="Settings" style="width: 760px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(20, 16, 30, 0.35); font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+<div style="height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--b3, #36213E); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">SETTINGS</h3>
+<span style="font-size: 11.5px; opacity: 0.9">Sound and MIDI save with the project. Look and folders apply to every project.</span>
+<button type="button" aria-label="Close settings" onClick="{{close}}" style="margin-left: auto; width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 16px; padding: 12px">
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">SOUND AND MIDI</span>
+<sc-for list="{{soundRows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">{{r.label}}</span>
+<div role="group" aria-label="{{r.label}}" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 22px; padding: 0 4px; font-size: 11.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+<span style="padding-left: 106px; font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">{{r.note}}</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line, #C2CFD9)">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">MIDI INPUT</span>
+<div role="group" aria-label="MIDI input source" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{midiSrcSeg}}" as="o" hint-placeholder-count="2"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 22px; font-size: 11.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{isDevice}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="midiDev" style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">DEVICE</label>
+<select id="midiDev" value="{{midiDev}}" onChange="{{devChange}}" style="flex: 1; min-width: 0; height: 26px; padding: 0 6px; border: 1px solid var(--line, #C2CFD9); border-radius: 6px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-family: Barlow, sans-serif; font-size: 12.5px; font-weight: 600">
+<sc-for list="{{devices}}" as="d" hint-placeholder-count="3"><option value="{{d.v}}">{{d.l}}</option></sc-for>
+</select>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="midiCh" style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">CHANNEL</label>
+<select id="midiCh" value="{{midiCh}}" onChange="{{chChange}}" style="flex: 1; min-width: 0; height: 26px; padding: 0 6px; border: 1px solid var(--line, #C2CFD9); border-radius: 6px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-family: Barlow, sans-serif; font-size: 12.5px; font-weight: 600">
+<sc-for list="{{channels}}" as="c" hint-placeholder-count="17"><option value="{{c.v}}">{{c.l}}</option></sc-for>
+</select>
+</div>
+<span style="padding-left: 106px; font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">{{midiNote}}</span>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">KEY SPLIT</span>
+<div role="group" aria-label="Keyboard split between pads and resonator pitch" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{splitSeg}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 22px; font-size: 11.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+<span style="padding-left: 106px; font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">{{splitNote}}</span>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-left: 16px; border-left: 1px solid var(--line, #C2CFD9)">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 13px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">LOOK AND FILES</span>
+<sc-for list="{{lookRows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">{{r.label}}</span>
+<div role="group" aria-label="{{r.label}}" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 22px; font-size: 11.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">SKIN</span>
+<div role="group" aria-label="Skin" style="flex: 1; display: flex; gap: 6px">
+<sc-for list="{{skins}}" as="s" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; height: 42px; padding: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 6px; border: 2px solid {{s.border}}; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 700">
+<span style="display: flex; gap: 3px"><span style="width: 11px; height: 11px; border-radius: 3px; background: {{s.c1}}"></span><span style="width: 11px; height: 11px; border-radius: 3px; background: {{s.c2}}"></span><span style="width: 11px; height: 11px; border-radius: 3px; background: {{s.c3}}"></span><span style="width: 11px; height: 11px; border-radius: 3px; background: {{s.c4}}"></span></span>{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line, #C2CFD9)">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">FOLDERS</span>
+<sc-for list="{{folders}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 6px">
+<svg width="14" height="12" viewBox="0 0 24 20" aria-hidden="true" style="flex-shrink: 0; fill: var(--b1, #554971)"><path d="M2 3a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"></path></svg>
+<span style="width: 50px; flex-shrink: 0; font-size: 12px; font-weight: 700">{{f.l}}</span>
+<span title="{{f.path}}" style="flex: 1; min-width: 0; height: 22px; padding: 0 6px; display: flex; align-items: center; box-sizing: border-box; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--raised, #E7EEF3); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.path}}</span>
+<button type="button" aria-label="{{f.changeAria}}" style="height: 22px; padding: 0 7px; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 700">Change…</button>
+<button type="button" aria-label="{{f.showAria}}" title="Show in Finder" style="width: 24px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: var(--text, #221A2D)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 2px">
+<span style="width: 96px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">LOOP AUDIO</span>
+<div role="group" aria-label="Where recorded loop audio is kept" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{storeSeg}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 22px; font-size: 11.5px; font-weight: 700; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+<span style="padding-left: 106px; font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">{{storeNote}}</span>
+<button type="button" style="align-self: flex-start; margin-left: 106px; height: 20px; padding: 0 7px; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--panel, #F5F9FB); color: var(--muted, #4D5A6A); font-size: 11px; font-weight: 700">Reset folders to defaults</button>
+</div>
+</div>
+</div>
+<div style="height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-top: 1px solid var(--line, #C2CFD9)">
+<span style="flex: 1; font-size: 11.5px; color: var(--muted, #4D5A6A)">Hypnos 0.1.0 · build a1b2c3d · GPLv3 · Credits and licences</span>
+<button type="button" style="height: 22px; padding: 0 8px; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 700">Reset engine</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"vals":{"editor":null},"onPick":{"editor":null},"onClose":{"editor":null},"$preview":{"width":760,"height":520}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { os: '2', mode: 'light', skin: 'plum', size: '100', buffer: '30', tips: 'on', midiSrc: 'host', midiCh: 'omni', midiDev: 'all', split: 'c3', loopStore: 'project' };
+  }
+  renderVals() {
+    const v = Object.assign({}, this.state, this.props.vals || {});
+    const pick = (k, val) => { if (this.props.onPick) this.props.onPick(k, val); else this.setState({ [k]: val }); };
+    const opts = (k, list) => list.map(([val, label]) => { const on = v[k] === val; return { label, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', pick: () => pick(k, val) }; });
+    const secs = parseInt(v.buffer, 10), mb = (sr) => (secs * sr * 2 * 4 / 1e6);
+    const fmt = (x) => x >= 100 ? Math.round(x) + ' MB' : x.toFixed(1) + ' MB';
+    const osNote = { '1': 'Lowest CPU. Drive and resonance can alias on bright sounds.', '2': 'Default. Cleaner drive and resonance for moderate extra CPU.', '4': 'Cleanest. Uses the most CPU; best for bouncing.' };
+    const root = '~/Documents/Hypnos/';
+    const storeNotes = {
+      project: 'Kept inside the project file. Simplest to move between computers; bigger project files.',
+      files: 'Saved as a WAV in the Loops folder; the project keeps a link. Small project files, but move the WAV with it.',
+      none: 'Not saved. Reopening the project starts with an empty looper.'
+    };
+    return {
+      close: () => { if (this.props.onClose) this.props.onClose(); },
+      soundRows: [
+        { label: 'OVERSAMPLING', opts: opts('os', [['1', '1×'], ['2', '2×'], ['4', '4×']]), note: osNote[v.os] },
+        { label: 'LOOP BUFFER', opts: opts('buffer', [['10', '10 s'], ['30', '30 s'], ['60', '60 s'], ['120', '120 s']]), note: fmt(mb(48000)) + ' at 48 kHz, ' + fmt(mb(96000)) + ' at 96 kHz per instance. Layer undo doubles it. No extra CPU.' }
+      ],
+      splitSeg: opts('split', [['c3', 'AT C3'], ['c4', 'AT C4'], ['none', 'OFF']]),
+      splitNote: v.split === 'none' ? 'No split: every note plays a slice pad, and the resonator ignores notes.' : 'Pads on C1–D#2. Notes from ' + v.split.toUpperCase() + ' up set the resonator pitch. The module’s hiss is now Circuit on the Atmosphere tab.',
+      midiSrcSeg: opts('midiSrc', [['host', 'FROM THE HOST'], ['device', 'FROM A DEVICE']]),
+      isDevice: v.midiSrc === 'device',
+      midiDev: v.midiDev, midiCh: v.midiCh,
+      devChange: (e) => pick('midiDev', e.target.value),
+      chChange: (e) => pick('midiCh', e.target.value),
+      devices: [['all', 'All connected devices'], ['ex1', 'Keyboard (example name)'], ['ex2', 'Controller (example name)']].map(([dv, dl]) => ({ v: dv, l: dl })),
+      channels: [{ v: 'omni', l: 'Omni (all channels)' }].concat(Array.from({ length: 16 }, (_, i) => ({ v: String(i + 1), l: 'Channel ' + (i + 1) }))),
+      midiNote: (v.midiSrc === 'device' ? 'Hypnos listens to the device itself, so it works on an audio track with no routing. The host does not record these notes.' : 'Notes and CCs the host sends to Hypnos.') + (v.midiCh === 'omni' ? ' All channels accepted.' : ' Only channel ' + v.midiCh + '; others are ignored.'),
+      lookRows: [
+        { label: 'MODE', opts: opts('mode', [['light', 'LIGHT'], ['dark', 'DARK']]) },
+        { label: 'WINDOW SIZE', opts: opts('size', [['75', '75%'], ['100', '100%'], ['125', '125%'], ['150', '150%']]) },
+        { label: 'TOOLTIPS', opts: opts('tips', [['on', 'ON'], ['off', 'OFF']]) }
+      ],
+      skins: [['plum', 'Plum', '#36213E', '#554971', '#63768D', '#8AC6D0'], ['tide', 'Tide', '#1F4252', '#35575F', '#8AC6D0', '#B8F3FF'], ['slate', 'Slate', '#4A5466', '#63768D', '#554971', '#B8F3FF']].map(([val, label, c1, c2, c3, c4]) => ({ label, c1, c2, c3, c4, pressed: v.skin === val ? 'true' : 'false', border: v.skin === val ? 'var(--pill-bg, #36213E)' : 'transparent', pick: () => pick('skin', val) })),
+      folders: [['Presets', 'Presets'], ['Loops', 'Loops'], ['Shapes', 'LFO shapes']].map(([dir, l]) => ({ l: dir, path: root + dir, changeAria: 'Change the ' + l + ' folder', showAria: 'Show the ' + l + ' folder in Finder' })),
+      storeSeg: opts('loopStore', [['project', 'IN PROJECT'], ['files', 'AS FILES'], ['none', 'DON’T SAVE']]),
+      storeNote: storeNotes[v.loopStore]
+    };
+  }
+}
+</script>
+</body>
+</html>

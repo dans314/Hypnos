@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resonator page: model, key and scale, ring shape</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1230px; height: 300px; display: flex; gap: 10px; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+
+<section aria-label="Ring" style="width: 320px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b2, #63768D); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">RING</h3>
+<button type="button" aria-pressed="true" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: #FFFFFF; color: var(--b2, #63768D); font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>On</button>
+<button type="button" aria-label="Randomize the resonator" style="width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; color: #FFFFFF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.4" fill="currentColor"></circle><circle cx="15" cy="15" r="1.4" fill="currentColor"></circle></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 50px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">MODEL</span>
+<div role="group" aria-label="Resonator model" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{modelSeg}}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; padding: 0; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 50px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">NOTE</span>
+<div role="group" aria-label="Where the notes come from" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{noteSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; padding: 0; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; gap: 10px">
+<dc-import name="Knob" k="{{ tuneKnob }}" hint-size="68px,90px"></dc-import>
+<span style="flex: 1; font-size: 11.5px; line-height: 1.35; color: var(--muted, #4D5A6A)">{{noteHint}}</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Key and scale" style="width: 430px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden; opacity: {{keyOp}}">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b1, #554971); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">KEY AND SCALE</h3>
+<span style="padding: 0 7px; border-radius: 9px; background: #FFFFFF; color: var(--b1, #554971); font-size: 11.5px; font-weight: 700">{{keyName}}</span>
+<span style="font-size: 11.5px; opacity: 0.9">used by every page</span>
+<button type="button" aria-pressed="{{followPressed}}" onClick="{{followToggle}}" title="Listens to what you play and sets the shared key from it" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: {{followBg}}; color: {{followFg}}; font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>Detect key</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px">
+<div role="group" aria-label="Root note" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{roots}}" as="r" hint-placeholder-count="12"><button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="height: 22px; padding: 0; border: 1px solid var(--line, #C2CFD9); border-radius: 4px; font-size: 11.5px; font-weight: 700; background: {{r.bg}}; color: {{r.fg}}">{{r.n}}</button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<label for="scaleSel" style="width: 44px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">SCALE</label>
+<select id="scaleSel" value="{{scale}}" onChange="{{scaleChange}}" style="flex: 1; height: 24px; padding: 0 6px; border: 1px solid var(--line, #C2CFD9); border-radius: 6px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-family: Barlow, sans-serif; font-size: 12.5px; font-weight: 600">
+<sc-for list="{{scales}}" as="o" hint-placeholder-count="12"><option value="{{o.v}}">{{o.l}}</option></sc-for>
+</select>
+</div>
+<div role="img" aria-label="{{kbAria}}" style="position: relative; height: 64px; display: flex">
+<sc-for list="{{whites}}" as="w" hint-placeholder-count="14"><span style="position: relative; flex: 1; box-sizing: border-box; border: 1px solid var(--line, #C2CFD9); border-radius: 0 0 3px 3px; background: {{w.bg}}"><span style="position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-size: 10px; font-weight: 700; color: {{w.fg}}">{{w.lab}}</span></span></sc-for>
+<sc-for list="{{blacks}}" as="b" hint-placeholder-count="10"><span style="position: absolute; top: 0; height: 38px; width: 4.6%; margin-left: -2.3%; border-radius: 0 0 3px 3px; left: {{b.x}}; background: {{b.bg}}; border: 1px solid var(--text, #221A2D); box-sizing: border-box"><span style="position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-size: 9px; font-weight: 700; color: {{b.fg}}">{{b.lab}}</span></span></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11.5px">
+<span style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">VOICES</span>
+<sc-for list="{{voices}}" as="v" hint-placeholder-count="3"><span style="padding: 1px 7px; border-radius: 9px; font-weight: 700; background: var(--mod, #2B7D88); color: var(--on-mod, #FFFFFF)">{{v}}</span></sc-for>
+<span style="color: var(--muted, #4D5A6A)">· the three resonators, kept in the scale</span>
+</div>
+</div>
+</section>
+
+<section aria-label="How it rings" style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b3, #36213E); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">SHAPE</h3>
+<span style="font-size: 11.5px; opacity: 0.9">how it rings</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; min-height: 0">
+<div style="position: relative; flex: 1; min-height: 0; background: var(--graph, #EBF3F7); border: 1px solid var(--line, #C2CFD9); border-radius: 6px; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{{ringAria}}" style="position: absolute; inset: 0">
+<path d="M0 50H300" fill="none" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--line, #C2CFD9)"></path>
+<path d="{{envFill}}" style="fill: var(--b3, #36213E); opacity: 0.12"></path>
+<path d="{{ring}}" fill="none" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke: var(--b3, #36213E)"></path>
+</svg>
+<span style="position: absolute; left: 7px; top: 4px; font-size: 11px; font-weight: 700; color: var(--muted, #4D5A6A)">{{modelName}}</span>
+</div>
+<div style="display: flex; justify-content: space-evenly">
+<sc-for list="{{shapeKnobs}}" as="k" hint-placeholder-count="3"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Output" style="width: 150px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; padding: 0 10px; background: var(--b4, #2E6E79); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">OUTPUT</h3>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 6px">
+<sc-for list="{{outKnobs}}" as="k" hint-placeholder-count="2"><dc-import name="Knob" k="{{ k }}" hint-size="68px,90px"></dc-import></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1230,"height":300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { model: 'engine', note: 'scale', root: 2, scale: 'dorian', follow: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const K = (label, v, display, size, extra) => Object.assign({ label, v, display, size }, extra || {});
+    const sel = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)' });
+    const NN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const SC = { off: ['Off (all notes)', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], major: ['Major', [0, 2, 4, 5, 7, 9, 11]], minor: ['Minor', [0, 2, 3, 5, 7, 8, 10]], dorian: ['Dorian', [0, 2, 3, 5, 7, 9, 10]], phrygian: ['Phrygian', [0, 1, 3, 5, 7, 8, 10]], lydian: ['Lydian', [0, 2, 4, 6, 7, 9, 11]], mixolydian: ['Mixolydian', [0, 2, 4, 5, 7, 9, 10]], harmonic: ['Harmonic minor', [0, 2, 3, 5, 7, 8, 11]], majpent: ['Major pentatonic', [0, 2, 4, 7, 9]], minpent: ['Minor pentatonic', [0, 3, 5, 7, 10]], blues: ['Blues', [0, 3, 5, 6, 7, 10]], whole: ['Whole tone', [0, 2, 4, 6, 8, 10]] };
+    const sc = SC[st.scale][1];
+    const inScale = (pc) => sc.indexOf(((pc - st.root) % 12 + 12) % 12) >= 0;
+    const triad = st.scale === 'off' ? [0, 7, 12] : [sc[0], sc[2 % sc.length], sc[4 % sc.length] + (4 >= sc.length ? 12 : 0)];
+    const vNotes = triad.map((iv) => st.root + 12 * 3 + iv);
+    const vName = (m) => NN[m % 12] + (Math.floor(m / 12) - 1);
+    const vPcs = vNotes.map((m) => m % 12);
+    const whitesPc = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23];
+    const blackPc = [[1, 1], [3, 2], [6, 4], [8, 5], [10, 6], [13, 8], [15, 9], [18, 11], [20, 12], [22, 13]];
+    const keyStyle = (pc, black) => {
+      const p = pc % 12, voice = vPcs.indexOf(p) >= 0 && (pc < 12), on = inScale(p);
+      if (voice) return { bg: 'var(--mod, #2B7D88)', fg: 'var(--on-mod, #FFFFFF)', lab: 'V' + (vPcs.indexOf(p) + 1) };
+      if (on) return { bg: black ? 'var(--b1, #554971)' : 'var(--glow, #CFF6FC)', fg: black ? '#FFFFFF' : 'var(--text, #221A2D)', lab: NN[p] };
+      return { bg: black ? 'var(--text, #221A2D)' : 'var(--knob, #FFFFFF)', fg: 'var(--muted, #4D5A6A)', lab: black ? '' : NN[p] };
+    };
+    const modelNames = { engine: 'Engine (original resonator)', string: 'String: a plucked string', modal: 'Modal: a struck bar, bell-like', comb: 'Comb: metallic' };
+    const parts = st.model === 'modal' ? [[1, 1], [2.76, 0.6], [5.4, 0.4]] : st.model === 'comb' ? [[1, 1], [3, 0.5], [5, 0.33], [7, 0.25]] : [[1, 1], [2, 0.5], [3, 0.33], [4, 0.25], [5, 0.2]];
+    const dec = 0.55, br = 0.6;
+    let ring = '', top = [], bot = [];
+    for (let x = 0; x <= 300; x += 1) {
+      const t = x / 300, env = Math.exp(-t * 3.2 / dec);
+      let v = 0; parts.forEach(([f, a], k) => { v += a * Math.exp(-t * (1 - br) * k * 2.2 / dec) * Math.sin(2 * Math.PI * f * t * 24); });
+      ring += (x ? ' L' : 'M') + x + ' ' + (50 - v * env * 26).toFixed(2);
+      if (x % 4 === 0) { top.push(x + ' ' + (50 - env * 44).toFixed(1)); bot.unshift(x + ' ' + (50 + env * 44).toFixed(1)); }
+    }
+    const noteHints = {
+      fixed: 'Rings at the root plus Tune, in semitones. Ignores the scale.',
+      scale: 'Tune moves in steps of the scale; the three resonators land on scale notes, so the ring always fits the key.',
+      midi: 'MIDI notes set the pitch; a held chord sets all three resonators. Notes outside the scale snap into it.'
+    };
+    return {
+      modelSeg: [['engine', 'ENGINE', 'The original resonator: three filters with Dissonance'], ['string', 'STRING', 'A plucked string'], ['modal', 'MODAL', 'A struck bar, bell-like'], ['comb', 'COMB', 'Metallic, brighter']].map(([v, l, a]) => Object.assign({ label: l, aria: a, pick: () => this.setState({ model: v }) }, sel(st.model === v))),
+      noteSeg: [['fixed', 'FIXED', 'Root plus Tune'], ['scale', 'KEY & SCALE', 'Snapped to the key'], ['midi', 'MIDI', 'From incoming notes']].map(([v, l, a]) => Object.assign({ label: l, aria: a, pick: () => this.setState({ note: v }) }, sel(st.note === v))),
+      tuneKnob: K('Tune', 0.5, st.note === 'fixed' ? '+0 st' : st.note === 'midi' ? 'Note' : 'Degree 1', 'm', { mod: 0.25, dir: 'up' }),
+      noteHint: noteHints[st.note],
+      keyOp: st.note === 'fixed' ? 0.5 : 1,
+      keyName: NN[st.root] + ' ' + SC[st.scale][0],
+      followPressed: st.follow ? 'true' : 'false', followBg: st.follow ? '#FFFFFF' : 'transparent', followFg: st.follow ? 'var(--b1, #554971)' : '#FFFFFF',
+      followToggle: () => this.setState({ follow: !st.follow }),
+      roots: NN.map((n, i) => Object.assign({ n, pick: () => this.setState({ root: i }) }, { pressed: st.root === i ? 'true' : 'false', bg: st.root === i ? 'var(--pill-bg, #36213E)' : inScale(i) ? 'var(--glow, #CFF6FC)' : 'var(--raised, #E7EEF3)', fg: st.root === i ? 'var(--pill-fg, #FFFFFF)' : 'var(--text, #221A2D)' })),
+      scale: st.scale,
+      scaleChange: (e) => this.setState({ scale: e.target.value }),
+      scales: Object.keys(SC).map((k) => ({ v: k, l: SC[k][0] })),
+      kbAria: 'Keyboard: ' + NN[st.root] + ' ' + SC[st.scale][0] + ' notes highlighted; resonators on ' + vNotes.map(vName).join(', '),
+      whites: whitesPc.map((pc) => keyStyle(pc, false)),
+      blacks: blackPc.map(([pc, after]) => Object.assign({ x: (after / 14 * 100).toFixed(2) + '%' }, keyStyle(pc, true))),
+      voices: vNotes.map(vName),
+      modelName: modelNames[st.model],
+      ring, envFill: 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z',
+      ringAria: modelNames[st.model] + ' ringing and dying away',
+      shapeKnobs: st.model === 'engine' ? [K('Feedback', 0.4, '40%', 's'), K('Bright', 0.6, '60%', 's'), K('Dissonance', 0.1, '10%', 's')] : [K('Decay', 0.55, '2.4 s', 's'), K('Bright', 0.6, '60%', 's'), K('Spread', 0.2, '20%', 's')],
+      outKnobs: [K('Drive', 0.15, '15%', 'm'), K('Mix', 0.3, '30%', 'm')]
+    };
+  }
+}
+</script>
+</body>
+</html>

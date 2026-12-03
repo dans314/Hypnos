@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenes page: XY morph, four scenes and Journey</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1230px; height: 300px; display: flex; gap: 10px; font-family: Barlow, sans-serif; color: var(--text, #221A2D)">
+
+<section aria-label="XY morph" style="width: 300px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b1, #554971); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">XY MORPH</h3>
+<span style="font-size: 11.5px; opacity: 0.9">drag the dot between scenes</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 10px">
+<svg width="214" height="214" viewBox="0 0 214 214" role="img" aria-label="{{padAria}}" style="flex-shrink: 0; border-radius: 6px">
+<rect x="0.5" y="0.5" width="213" height="213" rx="6" stroke-width="1" style="fill: var(--graph, #EBF3F7); stroke: var(--line, #C2CFD9)"></rect>
+<path d="M53.5 0V214M107 0V214M160.5 0V214M0 53.5H214M0 107H214M0 160.5H214" fill="none" stroke-width="0.7" style="stroke: var(--line, #C2CFD9)"></path>
+<path d="{{journeyPath}}" fill="none" stroke-width="1.6" stroke-dasharray="4 4" opacity="{{journeyOp}}" style="stroke: var(--mod, #2B7D88)"></path>
+<path d="{{trailPath}}" fill="none" stroke-width="3" stroke-linecap="round" opacity="{{journeyOp}}" style="stroke: var(--mod, #2B7D88)"></path>
+<circle cx="18" cy="18" r="13" style="fill: var(--d1, #1F6E79)"></circle>
+<circle cx="196" cy="18" r="13" style="fill: var(--d2, #3D7F9C)"></circle>
+<circle cx="18" cy="196" r="13" style="fill: var(--d3, #63768D)"></circle>
+<circle cx="196" cy="196" r="13" style="fill: var(--d4, #554971)"></circle>
+<text x="18" y="23" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-size="14" font-weight="700" style="fill: var(--on-mod, #FFFFFF)">A</text>
+<text x="196" y="23" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-size="14" font-weight="700" style="fill: var(--on-mod, #FFFFFF)">B</text>
+<text x="18" y="201" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-size="14" font-weight="700" style="fill: var(--on-mod, #FFFFFF)">C</text>
+<text x="196" y="201" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-size="14" font-weight="700" style="fill: var(--on-mod, #FFFFFF)">D</text>
+<circle cx="{{dotX}}" cy="{{dotY}}" r="8" stroke-width="2.5" style="fill: var(--pill-bg, #36213E); stroke: var(--panel, #F5F9FB)"></circle>
+</svg>
+<div style="display: flex; gap: 6px; font-size: 11.5px; font-variant-numeric: tabular-nums">
+<sc-for list="{{weights}}" as="w" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{w.col}}"></span><b>{{w.n}}</b> {{w.v}}</span></sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Scenes" style="width: 430px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b2, #63768D); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">SCENES</h3>
+<span style="font-size: 11.5px; opacity: 0.9">capture what you hear, then glide between them</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px">
+<sc-for list="{{scenes}}" as="r" hint-placeholder-count="4">
+<div style="height: 40px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid {{r.border}}; border-radius: 6px; background: {{r.bg}}">
+<button type="button" aria-label="{{r.goAria}}" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="width: 28px; height: 28px; flex-shrink: 0; padding: 0; border: 0; border-radius: 14px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-weight: 700; background: {{r.col}}; color: var(--on-mod, #FFFFFF)">{{r.n}}</button>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 13px; font-weight: 700">{{r.name}}</span><span style="font-size: 11px; color: var(--muted, #4D5A6A); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sub}}</span></span>
+<button type="button" aria-label="{{r.capAria}}" style="height: 24px; padding: 0 9px; border: 1px solid var(--line, #C2CFD9); border-radius: 5px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D); font-size: 11.5px; font-weight: 700">Capture</button>
+<button type="button" aria-label="{{r.copyAria}}" title="Copy, then paste into another scene" style="width: 26px; height: 24px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line, #C2CFD9); border-radius: 5px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+<button type="button" aria-label="{{r.clearAria}}" style="width: 26px; height: 24px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line, #C2CFD9); border-radius: 5px; background: var(--raised, #E7EEF3); color: var(--text, #221A2D)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+<div role="slider" tabindex="0" aria-label="Glide time when you click a scene" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="margin-top: auto; display: flex; align-items: center; gap: 8px">
+<span style="width: 64px; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">GLIDE</span>
+<span style="position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--track, #D0DCE4)"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 40%; border-radius: 2px; background: var(--value, #36213E)"></span><span style="position: absolute; top: -4px; left: 40%; width: 8px; height: 12px; margin-left: -4px; box-sizing: border-box; border-radius: 3px; background: var(--pill-bg, #36213E); border: 1.5px solid var(--panel, #F5F9FB)"></span></span>
+<span style="padding: 1px 6px; border-radius: 9px; font-size: 11px; font-weight: 700; background: var(--pill-bg, #36213E); color: var(--pill-fg, #FFFFFF)">2.0 s</span>
+</div>
+<span style="font-size: 11px; color: var(--muted, #4D5A6A)">Locked knobs stay put. Scenes save with the project and with presets.</span>
+</div>
+</section>
+
+<section aria-label="Journey" style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel, #F5F9FB); border: 1px solid var(--line, #C2CFD9); border-radius: 8px; overflow: hidden">
+<div style="height: 28px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--b4, #2E6E79); color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-style: italic; font-weight: 700; letter-spacing: 0.1em">JOURNEY</h3>
+<span style="font-size: 11.5px; opacity: 0.9">moves the dot by itself, so the sound keeps changing</span>
+<button type="button" aria-label="Journey on" aria-pressed="{{jOn.pressed}}" onClick="{{jOn.toggle}}" style="margin-left: auto; height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: {{jOn.bg}}; color: {{jOn.fg}}; font-size: 11.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span>{{jOn.label}}</button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px 10px; opacity: {{jOn.dim}}">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 70px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">PATH</span>
+<div role="group" aria-label="Journey path" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{pathSeg}}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" title="{{s.aria}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 14px">
+<sc-for list="{{jKnobs}}" as="k" hint-placeholder-count="4"><dc-import name="Knob" k="{{ k }}" hint-size="58px,76px"></dc-import></sc-for>
+<button type="button" aria-pressed="{{jSync.pressed}}" onClick="{{jSync.toggle}}" style="margin-left: auto; margin-bottom: 24px; height: 24px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line, #C2CFD9); border-radius: 12px; font-size: 12px; font-weight: 700; background: {{jSync.bg}}; color: {{jSync.fg}}"><span style="width: 8px; height: 8px; border-radius: 4px; border: 1.5px solid currentColor; background: {{jSync.dot}}"></span>Sync to tempo</button>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 70px; flex-shrink: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 12px; font-style: italic; font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #4D5A6A)">RESTART ON</span>
+<div role="group" aria-label="When Journey starts again from scene A" style="flex: 1; display: flex; gap: 2px; padding: 2px; background: var(--raised, #E7EEF3); border-radius: 6px">
+<sc-for list="{{restartSeg}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="flex: 1; border: 0; border-radius: 4px; height: 20px; font-size: 11.5px; font-weight: 700; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div role="img" aria-label="{{progAria}}" style="position: relative; height: 8px; border-radius: 4px; background: var(--track, #D0DCE4)">
+<span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{progW}}; border-radius: 4px; background: var(--mod, #2B7D88)"></span>
+<sc-for list="{{progMarks}}" as="m" hint-placeholder-count="4"><span style="position: absolute; top: -3px; width: 2px; height: 14px; margin-left: -1px; left: {{m.x}}; background: {{m.col}}"></span></sc-for>
+</div>
+<span style="font-size: 11.5px; color: var(--muted, #4D5A6A)">{{progText}}</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1230,"height":300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scene: 'B', j: true, path: 'circle', sync: true, restart: 'play' };
+  }
+  renderVals() {
+    const st = this.state;
+    const K = (label, v, display, size, extra) => Object.assign({ label, v, display, size }, extra || {});
+    const seg = (key, opts) => opts.map(([v, l, a]) => { const on = st[key] === v; return { label: l, aria: a || l, pressed: on ? 'true' : 'false', bg: on ? 'var(--pill-bg, #36213E)' : 'transparent', fg: on ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', pick: () => this.setState({ [key]: v }) }; });
+    const cols = ['var(--d1, #1F6E79)', 'var(--d2, #3D7F9C)', 'var(--d3, #63768D)', 'var(--d4, #554971)'];
+    const x = 0.73, y = 0.36;
+    const pad = (u) => (18 + u * 178).toFixed(1);
+    const pts = [];
+    const steps = 64;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps * Math.PI * 2;
+      let u, v;
+      if (st.path === 'figure8') { u = 0.5 + 0.38 * Math.sin(t); v = 0.5 + 0.32 * Math.sin(2 * t); }
+      else if (st.path === 'corners') { const s = (i / steps) * 4, k = Math.floor(s) % 4, f = s - Math.floor(s), c = [[0.12, 0.12], [0.88, 0.12], [0.12, 0.88], [0.88, 0.88]]; const a = c[k], b = c[(k + 1) % 4]; u = a[0] + (b[0] - a[0]) * f; v = a[1] + (b[1] - a[1]) * f; }
+      else if (st.path === 'wander') { u = 0.5 + 0.3 * Math.sin(t * 1.3 + 0.4) + 0.08 * Math.sin(t * 5.1); v = 0.5 + 0.28 * Math.cos(t * 0.9) + 0.07 * Math.sin(t * 4.3 + 1); }
+      else { u = 0.5 + 0.36 * Math.cos(t - Math.PI); v = 0.5 + 0.36 * Math.sin(t - Math.PI); }
+      pts.push([pad(u), pad(v)]);
+    }
+    const journeyPath = 'M' + pts.map((p) => p.join(' ')).join(' L');
+    const trailPath = 'M' + pts.slice(18, 27).map((p) => p.join(' ')).join(' L');
+    const w = [(1 - x) * (1 - y), x * (1 - y), (1 - x) * y, x * y];
+    const names = [['A', 'Dark pad', 'Filter 1 low, long decay, no shimmer'], ['B', 'Glass', 'Shimmer +12, wide, Air filter bright'], ['C', 'Frozen', 'Freeze on, Wind texture up, echo held'], ['D', 'Grit', 'Fold drive, resonance 80%, short echo']];
+    return {
+      padAria: 'XY pad: the dot is mostly toward scene B. A ' + Math.round(w[0] * 100) + '%, B ' + Math.round(w[1] * 100) + '%, C ' + Math.round(w[2] * 100) + '%, D ' + Math.round(w[3] * 100) + '%',
+      journeyPath, trailPath, journeyOp: st.j ? 1 : 0.25,
+      dotX: pad(x), dotY: pad(y),
+      weights: names.map(([n], i) => ({ n, v: Math.round(w[i] * 100) + '%', col: cols[i] })),
+      scenes: names.map(([n, name, sub], i) => {
+        const on = st.scene === n;
+        return { n, name, sub, col: cols[i], pressed: on ? 'true' : 'false', border: on ? 'var(--pill-bg, #36213E)' : 'var(--line, #C2CFD9)', bg: on ? 'var(--raised, #E7EEF3)' : 'transparent',
+          goAria: 'Glide to scene ' + n + ', ' + name, capAria: 'Capture the current sound into scene ' + n, copyAria: 'Copy scene ' + n, clearAria: 'Clear scene ' + n,
+          pick: () => this.setState({ scene: n }) };
+      }),
+      jOn: { pressed: st.j ? 'true' : 'false', bg: st.j ? '#FFFFFF' : 'transparent', fg: st.j ? 'var(--b4, #2E6E79)' : '#FFFFFF', label: st.j ? 'On' : 'Off', dim: st.j ? 1 : 0.45, toggle: () => this.setState({ j: !st.j }) },
+      pathSeg: seg('path', [['circle', 'CIRCLE', 'A → B → D → C and round again'], ['figure8', 'FIGURE 8', 'Crosses the middle twice per lap'], ['corners', 'A → B → C → D', 'Visits each scene in order'], ['wander', 'WANDER', 'A slow, never-repeating path']]),
+      jKnobs: [K('Length', 0.5, st.sync ? '16 bars' : '2 min', 's'), K('Linger', 0.25, '25%', 's'), K('Smooth', 0.6, '60%', 's'), K('Size', 0.7, '70%', 's')],
+      jSync: { pressed: st.sync ? 'true' : 'false', bg: st.sync ? 'var(--pill-bg, #36213E)' : 'transparent', fg: st.sync ? 'var(--pill-fg, #FFFFFF)' : 'var(--muted, #4D5A6A)', dot: st.sync ? 'currentColor' : 'transparent', toggle: () => this.setState({ sync: !st.sync }) },
+      restartSeg: seg('restart', [['play', 'HOST PLAY'], ['loop', 'LOOP START'], ['never', 'NEVER']]),
+      progW: '37%', progAria: 'Journey progress: bar 6 of 16',
+      progMarks: [0, 25, 50, 75].map((p, i) => ({ x: p + '%', col: cols[[0, 1, 3, 2][i]] })),
+      progText: st.sync ? 'Bar 6 of 16 · heading for B · Journey X and Y are also sources on the Modulation page' : '0:44 of 2:00 · heading for B · Journey X and Y are also sources on the Modulation page'
+    };
+  }
+}
+</script>
+</body>
+</html>

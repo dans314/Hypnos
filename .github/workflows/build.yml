@@ -1,0 +1,114 @@
+# Builds and tests Hypnos on every push, and keeps the plugins as a downloadable artifact.
+# macOS: universal (Apple Silicon + Intel) VST3, AU, CLAP and Standalone, ad-hoc signed.
+# Linux: VST3 and CLAP, as a second check of the code and the tests.
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: brew install ninja
+
+      - name: Configure
+        run: >
+          cmake -S . -B build/Release -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCOPY_AFTER_BUILD=OFF
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+
+      - name: Build
+        run: cmake --build build/Release --parallel 4
+
+      - name: Null test (engine vs VCV Rack's own logic)
+        run: ./scripts/null-test.sh
+
+      - name: Get pluginval
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q pluginval.zip
+          echo "PLUGINVAL=$PWD/pluginval.app/Contents/MacOS/pluginval" >> "$GITHUB_ENV"
+
+      - name: Sign (ad hoc) and install for the AU check
+        run: |
+          A=build/Release/Hypnos_artefacts/Release
+          for b in "$A/VST3/Hypnos.vst3" "$A/AU/Hypnos.component" "$A/CLAP/Hypnos.clap" "$A/Standalone/Hypnos.app"; do
+            codesign --force --deep --sign - "$b"
+          done
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "$A/AU/Hypnos.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+
+      - name: pluginval (VST3, strictness 10)
+        run: STRICTNESS=10 ./scripts/validate.sh --no-gui
+
+      - name: pluginval (AU, strictness 5)
+        run: |
+          "$PLUGINVAL" --strictness-level 5 --skip-gui-tests --validate ~/Library/Audio/Plug-Ins/Components/Hypnos.component
+
+      - name: plugincheck
+        run: ./scripts/check.sh
+
+      - name: Package
+        if: always()
+        run: |
+          A=build/Release/Hypnos_artefacts/Release
+          mkdir -p dist
+          for b in "$A/VST3/Hypnos.vst3" "$A/AU/Hypnos.component" "$A/CLAP/Hypnos.clap" "$A/Standalone/Hypnos.app"; do
+            [ -e "$b" ] && ditto -c -k --keepParent "$b" "dist/$(basename "$b").zip"
+          done
+          cp build/Release/plugincheck/report.md dist/plugincheck-report.md 2>/dev/null || true
+          cp build/Release/pluginval.log dist/pluginval.log 2>/dev/null || true
+          cat > dist/INSTALL.txt <<'EOF'
+          Hypnos test build (macOS, universal, ad-hoc signed)
+          1. Unzip each file you want.
+          2. Move Hypnos.vst3 to ~/Library/Audio/Plug-Ins/VST3/
+             Hypnos.component to ~/Library/Audio/Plug-Ins/Components/ (Logic)
+             Hypnos.clap to ~/Library/Audio/Plug-Ins/CLAP/
+          3. macOS blocks downloaded plug-ins. In Terminal, run once per bundle, for example:
+             xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Hypnos.vst3
+          4. Bitwig: Settings > Locations > Rescan.
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Hypnos-macOS
+          path: dist/
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libx11-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb
+
+      - name: Configure
+        run: cmake -S . -B build/Release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCOPY_AFTER_BUILD=OFF
+
+      - name: Build
+        run: cmake --build build/Release --parallel 4
+
+      - name: Null test
+        run: ./scripts/null-test.sh
+
+      - name: pluginval (strictness 10)
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Linux.zip
+          unzip -q pluginval.zip && chmod +x pluginval
+          PLUGINVAL=$PWD/pluginval STRICTNESS=10 xvfb-run -a ./scripts/validate.sh
+
+      - name: plugincheck
+        run: ./scripts/check.sh

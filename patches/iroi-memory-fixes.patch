@@ -1,0 +1,75 @@
+diff --git a/DelayLine.h b/DelayLine.h
+index e9ef1c0..292d91c 100644
+--- a/DelayLine.h
++++ b/DelayLine.h
+@@ -15,6 +15,7 @@ public:
+     {
+         size_ = size;
+         buffer_ = FloatArray::create(size_);
++        buffer_.clear(); // Hypnos: new memory was read before anything was written to it
+         delay_ = size_ - 1;
+         writeIndex_ = 0;
+     }
+@@ -50,6 +51,15 @@ public:
+         {
+             i += size_;
+         }
++        // Hypnos: an index just past either end was wrapped only once, reading outside the buffer.
++        if (i < 0)
++        {
++            i += size_;
++        }
++        else if (i >= (int) size_)
++        {
++            i -= size_;
++        }
+ 
+         return Clamp(buffer_[i], -3.f, 3.f);
+     }
+diff --git a/Echo.h b/Echo.h
+index 51d97a2..42d58fa 100644
+--- a/Echo.h
++++ b/Echo.h
+@@ -148,6 +148,7 @@ public:
+         patchCtrls_ = patchCtrls;
+         patchCvs_ = patchCvs;
+         patchState_ = patchState;
++        echoDensity_ = 0.f; // Hypnos: SetMaxTapTime() below read this before it was set
+ 
+         for (size_t i = 0; i < kEchoTaps; i++)
+         {
+diff --git a/Filter.h b/Filter.h
+index c7b365e..592d84a 100644
+--- a/Filter.h
++++ b/Filter.h
+@@ -72,6 +72,15 @@ public:
+         {
+             r += s_;
+         }
++        // Hypnos: the comb's second tap can ask for one sample more than the line holds.
++        if (r < 0)
++        {
++            r += s_;
++        }
++        else if (r >= s_)
++        {
++            r -= s_;
++        }
+ 
+         return line_.getElement(r);
+     }
+diff --git a/Iroi.h b/Iroi.h
+index 676e0f0..cda894d 100644
+--- a/Iroi.h
++++ b/Iroi.h
+@@ -78,6 +78,10 @@ public:
+             EnvFollower::destroy(outEnvFollower_[i]);
+             EnvFollower::destroy(inEnvFollower_[i]);
+         }
++
++        // Hypnos: these two were never freed, leaking on every sample-rate change.
++        StereoDcBlockingFilter::destroy(inputDcFilter_);
++        StereoDcBlockingFilter::destroy(outputDcFilter_);
+     }
+ 
+     static Iroi* create(PatchCtrls* patchCtrls, PatchCvs* patchCvs, PatchState* patchState)
