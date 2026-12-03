@@ -1,6 +1,6 @@
 # Hypnos: project summary and handoff
 
-*Last updated 3 Dec 2026, at the end of the build of step 1 (version 0.1.0).
+*Last updated 3 Dec 2026, at the end of the build of step 1 (version 0.1.0); macOS build verified the same night.
 Read this first in any new chat about Hypnos, then `prd.md` and `CLAUDE.md`.*
 
 ## 1. What Hypnos is
@@ -34,9 +34,11 @@ explain results in plain language, and test your own work first (`CLAUDE.md`).
 
 ## 3. Status
 
-**Step 1 is built and tested on Linux.** The macOS build uses the same code but had not yet
-been compiled on a Mac when this was written: the first `./scripts/test-all.sh` on the Mac is
-the first macOS build. If it fails, fixing that is the first job.
+**Step 1 is built and tested on Linux and on the owner's Mac** (Apple Silicon, 3 Dec 2026,
+`./scripts/test-all.sh`): on macOS the null test matched VCV Rack in every case, pluginval
+passed and plugincheck had no FAIL. CPU at 128-sample buffers and 48 kHz: mean 1.1 %, worst
+block 2.8 % of one core; with every knob moving at random the output peaks at −0.3 dBFS (the
+limiter's ceiling). Listening tests in Bitwig are next.
 
 What 0.1.0 does:
 - The full Iroi engine with all of the module's controls as parameters (41 in total, section 8).
@@ -47,7 +49,7 @@ What 0.1.0 does:
 - 32 samples of latency, reported to the host; bypass keeps the same delay.
 - The UI is JUCE's generic parameter list (placeholder until step 8).
 
-Test results at the end of step 1 (Linux):
+Test results at the end of step 1 (Linux; the Mac run matched):
 
 | Test | Result |
 |---|---|
@@ -212,7 +214,7 @@ All knobs are 0..1 as on the module unless noted.
 
 ## 10. Known issues and next steps
 
-- First macOS build not yet run (section 3).
+- Listening tests in Bitwig (section 4) not yet reported.
 - The company name, manufacturer code and bundle ID are placeholders (section 7).
 - Sample-rate dependence of the original DSP (plugincheck WARN), owner's call.
 - Upstream leak of a few hundred bytes per sample-rate change (Modulation's LFO shapes).
